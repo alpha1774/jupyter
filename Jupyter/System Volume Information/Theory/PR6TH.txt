@@ -1,0 +1,451 @@
+PR6
+Q. Data Analytics III
+
+Implement Simple Naïve Bayes classification algorithm using Python/R on iris.csv dataset.
+Compute Confusion matrix to find TP, FP, TN, FN, Accuracy, Error rate, Precision, Recall on the given dataset.
+
+🔥 OVERALL AIM
+
+To classify flower species using:
+
+Gaussian Naïve Bayes Algorithm
+
+Dataset:
+
+iris.csv
+
+Target:
+
+species
+🔹 CELL 1
+import pandas as pd
+import numpy as np
+
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import confusion_matrix, accuracy_score
+✅ Why imported?
+Library	Purpose
+pandas	dataset handling
+numpy	numerical operations
+train_test_split	split dataset
+GaussianNB	Naïve Bayes model
+confusion_matrix	evaluation
+accuracy_score	accuracy calculation
+🔥 VERY IMPORTANT VIVA
+Q. What is sklearn?
+
+Machine learning library in Python.
+
+Q. Why GaussianNB imported?
+
+Because features are continuous numeric values.
+
+🔥 MANIPULATION
+➜ Import only GaussianNB
+from sklearn.naive_bayes import GaussianNB
+🔹 CELL 2
+df = pd.read_csv("iris.csv")
+
+df.head()
+✅ Why used?
+
+Loads iris dataset into dataframe.
+
+🔥 VERY IMPORTANT VIVA
+Q. What dataset used?
+
+Iris dataset.
+
+Q. What are species/classes?
+setosa
+versicolor
+virginica
+Q. What are features?
+sepal_length
+sepal_width
+petal_length
+petal_width
+🔥 MANIPULATION
+➜ Show last rows
+df.tail()
+➜ Show dimensions
+df.shape
+🔹 CELL 3
+df.info()
+
+df.describe()
+✅ Why info()?
+
+Shows:
+
+columns
+datatype
+null values
+✅ Why describe()?
+
+Provides statistical summary.
+
+🔥 VERY IMPORTANT THEORY
+Difference between info() and describe()
+info()	describe()
+structure	statistics
+datatype	mean/std
+null count	min/max
+🔥 VIVA
+Q. Why inspect dataset before training?
+
+To:
+
+understand data
+detect issues
+check datatypes
+🔹 CELL 4
+print(df.columns)
+✅ Why used?
+
+Verifies exact column names.
+
+Avoids:
+
+KeyError
+🔥 MANIPULATION
+➜ Print first column
+print(df.columns[0])
+🔹 CELL 5
+X = df[['sepal_length', 'sepal_width',
+        'petal_length', 'petal_width']]
+
+y = df['species']
+✅ MOST IMPORTANT CELL
+Feature and Target Selection
+✅ What is X?
+
+Input variables/features.
+
+✅ What is y?
+
+Target/output variable.
+
+species
+🔥 VERY IMPORTANT THEORY
+What type of problem is this?
+
+Multi-class classification.
+
+Classes:
+
+setosa
+versicolor
+virginica
+🔥 VIVA
+Q. Why species is target?
+
+Because model predicts flower type.
+
+Q. What are independent variables?
+
+Flower measurements.
+
+🔥 MANIPULATION
+➜ Use only two features
+X = df[['sepal_length', 'petal_length']]
+➜ Print unique classes
+print(y.unique())
+🔹 CELL 6
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+✅ Why split dataset?
+
+To evaluate model on unseen data.
+
+🔥 VERY IMPORTANT VIVA
+Q. Why 75-25 split?
+75% training
+25% testing
+Q. What does random_state do?
+
+Ensures same split every run.
+
+🔥 MANIPULATION
+➜ Use 80-20 split
+test_size=0.2
+🔹 CELL 7
+model = GaussianNB()
+
+model.fit(X_train, y_train)
+✅ MOST IMPORTANT CELL
+GAUSSIAN NAÏVE BAYES TRAINING
+🔥 VERY IMPORTANT THEORY
+What is Naïve Bayes?
+
+Probabilistic classification algorithm.
+
+🔥 Why called “Naïve”?
+
+Assumes all features are independent.
+
+🔥 Bayes Theorem
+P(A∣B)=
+P(B)
+P(B∣A)P(A)
+	​
+
+P(A)
+P(B∣A)
+P(B∣¬A)
+P(A∣B)=
+P(B)
+P(B∣A)P(A)
+	​
+
+≈0.68,P(B)≈0.25
+P(B)=0.25
+P(B|A)P(A)=0.17
+P(A|B)~0.68
+Posterior = useful evidence / total evidence
+🔥 VERY IMPORTANT THEORY
+What is prior probability?
+
+Initial probability before evidence.
+
+What is posterior probability?
+
+Updated probability after evidence.
+
+What is conditional probability?
+
+Probability of event given another event occurred.
+
+🔥 Why GaussianNB?
+
+Because data is continuous numeric.
+
+🔥 Gaussian Distribution Formula
+f(x)=
+2πσ
+2
+	​
+
+1
+	​
+
+e
+−
+2σ
+2
+(x−μ)
+2
+	​
+
+sigma
+mu
+🔥 VIVA
+Q. What does fit() do?
+
+Trains model using training data.
+
+Q. What assumption GaussianNB makes?
+
+Data follows normal distribution.
+
+🔥 MANIPULATION
+➜ Create another model
+model2 = GaussianNB()
+🔹 CELL 8
+y_pred = model.predict(X_test)
+✅ Why used?
+
+Predicts flower species.
+
+🔥 VIVA
+Q. Difference between fit() and predict()?
+fit()	predict()
+training	prediction
+🔥 MANIPULATION
+➜ Predict one sample
+model.predict([X_test.iloc[0]])
+🔹 CELL 9
+accuracy = accuracy_score(y_test, y_pred)
+✅ Why used?
+
+Calculates overall model accuracy.
+
+🔥 Accuracy Formula
+
+Accuracy=
+TP+TN+FP+FN
+TP+TN
+	​
+
+
+🔥 VERY IMPORTANT VIVA
+Q. What is accuracy?
+
+Percentage of correct predictions.
+
+Q. High accuracy means?
+
+Better model performance.
+
+🔥 MANIPULATION
+➜ Print only accuracy
+print(accuracy)
+🔹 CELL 10
+cm = confusion_matrix(y_test, y_pred)
+✅ MOST IMPORTANT THEORY
+CONFUSION MATRIX
+
+Evaluates classification performance.
+
+🔥 VERY IMPORTANT
+
+For multiclass:
+
+rows = actual
+columns = predicted
+🔥 VIVA
+Q. What is confusion matrix?
+
+Table comparing:
+
+actual labels
+predicted labels
+🔹 CELL 11
+TP = cm[0][0]
+✅ Why first class considered positive?
+
+To simplify multiclass evaluation into binary style.
+
+🔥 VERY IMPORTANT
+Definitions
+Term	Meaning
+TP	correctly predicted positive
+TN	correctly predicted negative
+FP	wrongly predicted positive
+FN	wrongly predicted negative
+🔥 MANIPULATION
+➜ Print TP only
+print(TP)
+🔹 CELL 12
+precision = TP / (TP + FP)
+🔥 Precision Formula
+
+Precision=
+TP+FP
+TP
+	​
+
+
+recall = TP / (TP + FN)
+🔥 Recall Formula
+
+Recall=
+TP+FN
+TP
+	​
+
+
+error_rate = 1 - accuracy
+🔥 Error Rate Formula
+
+Error Rate=1−Accuracy
+
+🔥 VERY IMPORTANT VIVA
+Q. What is precision?
+
+Correctness of positive predictions.
+
+Q. What is recall?
+
+Ability to identify actual positives.
+
+Q. What is error rate?
+
+Percentage of wrong predictions.
+
+🔥 MANIPULATION
+➜ Print recall only
+print(recall)
+➜ Print precision only
+print(precision)
+🔹 CELL 13
+df.head()
+✅ Why final output?
+
+Displays dataset.
+
+🔥 MOST IMPORTANT CONCEPTUAL QUESTIONS
+📘 THEORY VIVA
+Q. What is supervised learning?
+
+Learning using labeled data.
+
+Q. Difference between Logistic Regression and Naïve Bayes?
+Logistic Regression	Naïve Bayes
+discriminative	probabilistic
+learns boundary	uses probabilities
+Q. Advantages of Naïve Bayes?
+fast
+simple
+works on small datasets
+Q. Disadvantages?
+
+Feature independence assumption may fail.
+
+Q. What if features highly correlated?
+
+Performance may decrease.
+
+Q. Why Naïve Bayes is fast?
+
+Independence assumption simplifies calculations.
+
+🔥 VERY IMPORTANT ERROR QUESTIONS
+Q. Why shape mismatch error occurs?
+
+Feature mismatch during prediction.
+
+Q. Why KeyError occurs?
+
+Wrong column names.
+
+Q. Why ValueError occurs?
+
+Wrong datatype or missing values.
+
+🔥 EXTREMELY IMPORTANT CODE MANIPULATION QUESTIONS
+
+These are highly likely.
+
+✅ MOST ASKED
+1. Print columns
+print(df.columns)
+2. Print shape
+print(df.shape)
+3. Show null values
+print(df.isnull().sum())
+4. Predict one sample
+model.predict([X_test.iloc[0]])
+5. Print confusion matrix
+print(cm)
+6. Print accuracy
+print(accuracy)
+7. Print unique classes
+print(y.unique())
+8. Print precision
+print(precision)
+9. Print recall
+print(recall)
+10. Change split size
+test_size=0.3
+🔥 LAST MINUTE REVISION TABLE
+Function	Purpose
+GaussianNB()	Naïve Bayes model
+fit()	train model
+predict()	prediction
+confusion_matrix()	evaluation
+accuracy_score()	accuracy
+precision	positive correctness
+recall	positive detection

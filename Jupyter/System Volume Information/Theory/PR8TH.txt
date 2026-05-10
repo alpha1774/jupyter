@@ -1,0 +1,392 @@
+PR 8
+Q. Data Visualization I
+
+Use the inbuilt dataset 'titanic'. The dataset contains 891 rows and contains information about the passengers who boarded the unfortunate Titanic ship. Use the Seaborn library to see if we can find any patterns in the data.
+Write a code to check how the price of the ticket (column name: 'fare') for each passenger is distributed by plotting a histogram
+
+🔥 OVERALL AIM
+
+To visualize Titanic dataset and identify patterns using:
+
+Seaborn
+Matplotlib
+
+Main focus:
+
+fare
+
+distribution using histogram.
+
+🔹 CELL 1
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+✅ Why imported?
+Library	Purpose
+pandas	data handling
+matplotlib	plotting graphs
+seaborn	statistical visualization
+🔥 VERY IMPORTANT VIVA
+Q. Difference between matplotlib and seaborn?
+matplotlib	seaborn
+basic plotting	advanced/statistical plotting
+more coding	easier attractive graphs
+Q. Why seaborn used?
+
+Provides:
+
+beautiful plots
+statistical graphs
+less code
+🔥 MANIPULATION
+➜ Import only seaborn
+import seaborn as sns
+🔹 CELL 2
+df = sns.load_dataset('titanic')
+
+df.head()
+✅ Why used?
+
+Loads inbuilt Titanic dataset.
+
+🔥 VERY IMPORTANT VIVA
+Q. What dataset used?
+
+Titanic dataset.
+
+Q. How many rows?
+
+891 rows.
+
+Q. What dataset contains?
+
+Passenger details:
+
+age
+gender
+fare
+class
+survival
+🔥 MANIPULATION
+➜ Show last rows
+df.tail()
+➜ Show dimensions
+df.shape
+🔹 CELL 3
+df.info()
+
+df.describe()
+✅ Why info()?
+
+Shows:
+
+columns
+datatype
+null values
+✅ Why describe()?
+
+Statistical summary.
+
+🔥 VERY IMPORTANT THEORY
+Difference between info() and describe()
+info()	describe()
+structure	statistics
+datatype	mean/std
+null count	min/max
+🔥 VIVA
+Q. Why inspect dataset before visualization?
+
+To understand:
+
+datatypes
+missing values
+distributions
+🔹 CELL 4
+print("Shape of Dataset:", df.shape)
+✅ Why shape used?
+
+Displays:
+
+(rows, columns)
+🔥 VIVA
+Q. What does shape return?
+
+Tuple of:
+
+number of rows
+number of columns
+🔹 CELL 5
+sns.countplot(x='survived', data=df)
+✅ MOST IMPORTANT
+COUNTPLOT
+✅ What is countplot?
+
+Displays frequency/count of categories.
+
+🔥 VERY IMPORTANT VIVA
+Q. Why used for survived?
+
+To compare:
+
+survived
+not survived
+Q. What does survived column mean?
+Value	Meaning
+0	not survived
+1	survived
+🔥 MANIPULATION
+➜ Countplot for gender
+sns.countplot(x='sex', data=df)
+🔹 CELL 6
+sns.countplot(x='survived', hue='sex', data=df)
+✅ MOST IMPORTANT
+HUE PARAMETER
+✅ What does hue do?
+
+Separates categories using colors.
+
+🔥 VERY IMPORTANT VIVA
+Q. What does hue='sex' mean?
+
+Separates male/female counts.
+
+Q. Which gender survived more?
+
+Females.
+
+🔥 MANIPULATION
+➜ Use hue by class
+sns.countplot(x='survived', hue='pclass', data=df)
+🔹 CELL 7
+sns.countplot(x='pclass', hue='survived', data=df)
+✅ Why used?
+
+Analyzes survival across passenger classes.
+
+🔥 VERY IMPORTANT THEORY
+What is pclass?
+
+Passenger class.
+
+Value	Meaning
+1	first class
+2	second class
+3	third class
+🔥 VIVA
+Q. Which class survived more?
+
+First class generally survived more.
+
+🔹 CELL 8
+plt.hist(df['age'].dropna(), bins=30)
+✅ MOST IMPORTANT
+HISTOGRAM
+✅ What is histogram?
+
+Shows frequency distribution of continuous data.
+
+✅ Why dropna() used?
+
+Removes missing age values.
+
+🔥 VERY IMPORTANT VIVA
+Q. What are bins?
+
+Intervals/groups in histogram.
+
+Q. X-axis represents?
+
+Age values.
+
+Q. Y-axis represents?
+
+Frequency/count.
+
+🔥 MANIPULATION
+➜ Change bins
+bins=20
+➜ Histogram for fare
+plt.hist(df['fare'])
+🔹 CELL 9
+plt.hist(df['fare'], bins=30)
+✅ MOST IMPORTANT QUESTION
+FARE DISTRIBUTION
+✅ Why histogram for fare?
+
+To visualize ticket price distribution.
+
+🔥 VERY IMPORTANT THEORY
+What does histogram show?
+spread
+skewness
+frequency
+🔥 VIVA
+Q. Which column represents ticket price?
+fare
+Q. Why fare distribution skewed?
+
+Most passengers paid low fare.
+
+Few paid very high fare.
+
+🔥 MANIPULATION
+➜ Change title
+plt.title("Fare Histogram")
+➜ Add xlabel
+plt.xlabel("Fare")
+🔹 CELL 10
+sns.boxplot(x='pclass', y='fare', data=df)
+✅ MOST IMPORTANT
+BOXPLOT
+✅ Why used?
+
+Compares fare distribution across classes.
+
+🔥 VERY IMPORTANT THEORY
+What does boxplot show?
+median
+quartiles
+outliers
+🔥 VERY IMPORTANT VIVA
+Q. What are outliers?
+
+Extreme abnormal values.
+
+Q. What does median line represent?
+
+Middle value.
+
+🔥 MANIPULATION
+➜ Boxplot only fare
+sns.boxplot(y=df['fare'])
+🔹 CELL 11
+numeric_df = df.select_dtypes(include=['number'])
+✅ Why select numeric columns?
+
+Correlation works only on numeric data.
+
+sns.heatmap(numeric_df.corr(), annot=True)
+✅ MOST IMPORTANT
+HEATMAP + CORRELATION
+✅ What is heatmap?
+
+Visual representation of correlation matrix.
+
+🔥 VERY IMPORTANT THEORY
+Correlation Range
+
+−1≤r≤1
+
+🔥 VERY IMPORTANT VIVA
+Q. What is positive correlation?
+
+Both variables increase together.
+
+Q. What is negative correlation?
+
+One increases while other decreases.
+
+Q. What does annot=True do?
+
+Displays values inside heatmap.
+
+🔥 MANIPULATION
+➜ Print correlation matrix
+print(numeric_df.corr())
+➜ Heatmap without values
+sns.heatmap(numeric_df.corr(), annot=False)
+🔹 CELL 12
+df.head()
+✅ Why final output?
+
+Displays dataset preview.
+
+🔥 MOST IMPORTANT CONCEPTUAL QUESTIONS
+📘 THEORY VIVA
+Q. What is Data Visualization?
+
+Graphical representation of data.
+
+Q. Why visualization important?
+
+Helps identify:
+
+patterns
+trends
+relationships
+Q. What is EDA?
+
+Exploratory Data Analysis.
+
+Understanding dataset before ML.
+
+Q. Why perform visualization before ML?
+
+To detect:
+
+outliers
+missing values
+relationships
+Q. Difference between categorical and continuous data?
+Categorical	Continuous
+labels	numeric values
+gender	age/fare
+Q. Which graph used for continuous data?
+
+Histogram.
+
+Q. Which graph used for categorical data?
+
+Countplot.
+
+🔥 VERY IMPORTANT ERROR QUESTIONS
+Q. Why dropna() used before histogram?
+
+Histogram cannot properly handle missing values.
+
+Q. Why correlation error occurs?
+
+Non-numeric columns included.
+
+Q. Why select_dtypes() used?
+
+To select only numeric columns.
+
+🔥 EXTREMELY IMPORTANT CODE MANIPULATION QUESTIONS
+
+These are highly likely.
+
+✅ MOST ASKED
+1. Print columns
+print(df.columns)
+2. Print shape
+print(df.shape)
+3. Show null values
+print(df.isnull().sum())
+4. Plot histogram
+plt.hist(df['fare'])
+plt.show()
+5. Plot countplot
+sns.countplot(x='sex', data=df)
+6. Plot boxplot
+sns.boxplot(y=df['fare'])
+7. Print correlations
+print(df.corr(numeric_only=True))
+8. Plot heatmap
+sns.heatmap(df.corr(numeric_only=True))
+9. Change bins
+bins=20
+10. Add graph title
+plt.title("Titanic Analysis")
+🔥 LAST MINUTE REVISION TABLE
+Graph	Purpose
+Histogram	continuous distribution
+Countplot	categorical counts
+Boxplot	spread + outliers
+Heatmap	correlation visualization
+Function	Purpose
+hist()	histogram
+countplot()	category counts
+boxplot()	outlier visualization
+heatmap()	correlation map
+corr()	correlation

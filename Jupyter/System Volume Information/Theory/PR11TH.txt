@@ -1,0 +1,398 @@
+PR 11
+This practical is:
+
+📘 Hadoop MapReduce — WordCount Application in Java
+
+Main concepts:
+
+Hadoop
+MapReduce
+Mapper
+Reducer
+Combiner
+HDFS
+Key-Value pairs
+
+You already have the correct code and viva content. Now the important thing is:
+
+🔥 HOW TO ACTUALLY RUN IT
+
+I’ll explain:
+
+where to write code
+how to compile
+how to run
+common errors
+external viva questions
+code manipulation they may ask
+🔥 FIRST UNDERSTAND THE FLOW
+WordCount Problem
+
+Input:
+
+hello world
+hello hadoop
+world hadoop hello
+
+Output:
+
+hadoop 2
+hello 3
+world 2
+🔥 HOW MAPREDUCE WORKS
+Step 1 — Mapper
+
+Input:
+
+hello world
+
+Mapper converts into:
+
+(hello,1)
+(world,1)
+Step 2 — Shuffle & Sort
+
+Hadoop groups same keys:
+
+(hello,1)
+(hello,1)
+(hello,1)
+Step 3 — Reducer
+
+Reducer sums:
+
+hello 3
+🔥 WHERE TO WRITE THIS CODE?
+
+You usually do this in:
+
+Ubuntu/Linux terminal
+Hadoop VM
+VMware Ubuntu
+WSL
+Linux lab system
+
+NOT in normal online Java compiler.
+
+🔥 MOST COMMON PRACTICAL SETUP
+
+Your college lab likely has:
+
+Ubuntu
+Hadoop installed
+Java installed
+
+You will use:
+
+Terminal
+🔥 STEP-BY-STEP EXECUTION
+✅ STEP 1 — Create Java File
+
+Open terminal.
+
+Create file:
+
+nano WordCount.java
+
+Paste full code.
+
+Save:
+
+CTRL + O
+ENTER
+CTRL + X
+✅ STEP 2 — Create Input File
+
+Create:
+
+nano input.txt
+
+Write:
+
+hello world
+hello hadoop
+world hadoop hello
+
+Save and exit.
+
+✅ STEP 3 — Compile Java Code
+
+Run:
+
+javac -classpath `hadoop classpath` -d wordcount_classes WordCount.java
+🔥 WHAT THIS DOES?
+Part	Meaning
+javac	Java compiler
+hadoop classpath	Hadoop libraries
+-d	output folder
+wordcount_classes	compiled class storage
+🔥 AFTER COMPILATION
+
+New folder created:
+
+wordcount_classes
+
+Contains:
+
+WordCount.class
+
+and inner classes.
+
+✅ STEP 4 — Create JAR File
+
+Run:
+
+jar -cvf wordcount.jar -C wordcount_classes/ .
+🔥 WHY JAR NEEDED?
+
+Hadoop runs programs from:
+
+JAR files
+🔥 WHAT IS JAR?
+
+Java ARchive file.
+
+Stores compiled classes.
+
+✅ STEP 5 — Run Program
+
+Run:
+
+hadoop jar wordcount.jar WordCount input.txt output
+🔥 COMMAND EXPLANATION
+Part	Meaning
+hadoop jar	run Hadoop job
+wordcount.jar	jar file
+WordCount	main class
+input.txt	input
+output	output folder
+🔥 IMPORTANT
+
+If output folder already exists:
+
+Hadoop gives error
+
+Delete it first:
+
+rm -r output
+
+Then run again.
+
+✅ STEP 6 — View Output
+
+Run:
+
+cat output/part-r-00000
+✅ Expected Output
+hadoop 2
+hello 3
+world 2
+🔥 VERY IMPORTANT CODE EXPLANATION
+🔹 MAPPER
+public static class TokenizerMapper
+
+Creates Mapper class.
+
+🔥 EXTENDS MAPPER
+extends Mapper<Object, Text, Text, IntWritable>
+GENERICS MEANING
+Type	Meaning
+Object	input key
+Text	input value
+Text	output key
+IntWritable	output value
+🔥 VERY IMPORTANT VIVA
+Q. Input key in mapper?
+
+Byte offset.
+
+Q. Input value?
+
+One line of text.
+
+🔥 MAP FUNCTION
+public void map(Object key, Text value, Context context)
+
+Processes each line.
+
+🔥 StringTokenizer
+StringTokenizer itr = new StringTokenizer(value.toString());
+
+Splits sentence into words.
+
+🔥 context.write()
+context.write(word, one);
+
+Writes:
+
+(word,1)
+🔥 REDUCER
+public static class IntSumReducer
+
+Reducer aggregates counts.
+
+🔥 REDUCE FUNCTION
+for (IntWritable val : values)
+
+Loops through counts.
+
+🔥 SUMMING
+sum += val.get();
+
+Adds counts.
+
+🔥 OUTPUT
+context.write(key, result);
+
+Outputs:
+
+hello 3
+🔥 COMBINER
+job.setCombinerClass(IntSumReducer.class);
+VERY IMPORTANT VIVA
+What is combiner?
+
+Mini reducer running before reducer.
+
+Reduces network traffic.
+
+🔥 MAIN METHOD
+Configuration conf = new Configuration();
+
+Creates Hadoop configuration.
+
+Job job = Job.getInstance(conf, "word count");
+
+Creates job.
+
+job.setJarByClass(WordCount.class);
+
+Specifies driver class.
+
+job.setMapperClass(...)
+
+Sets mapper.
+
+job.setReducerClass(...)
+
+Sets reducer.
+
+🔥 VERY IMPORTANT VIVA
+Q. Why IntWritable instead of int?
+
+Hadoop uses Writable classes for serialization.
+
+🔥 Writable Types
+Java Type	Hadoop Type
+int	IntWritable
+String	Text
+boolean	BooleanWritable
+🔥 MOST IMPORTANT VIVA QUESTIONS
+📘 THEORY
+Q. What is Hadoop?
+
+Framework for distributed big data processing.
+
+Q. What is HDFS?
+
+Hadoop Distributed File System.
+
+Q. What is MapReduce?
+
+Programming model for parallel processing.
+
+Q. What is Mapper?
+
+Processes input into key-value pairs.
+
+Q. What is Reducer?
+
+Aggregates values for same key.
+
+Q. What is local standalone mode?
+
+Runs Hadoop on single machine.
+
+Q. What is key-value pair?
+
+Example:
+
+(hello,1)
+Q. What happens between map and reduce?
+
+Shuffle and sort phase.
+
+🔥 MOST IMPORTANT PRACTICAL ERRORS
+❌ Error:
+Output directory already exists
+Fix:
+rm -r output
+❌ Error:
+command not found: hadoop
+Reason:
+
+Hadoop not installed/configured.
+
+❌ Error:
+ClassNotFoundException
+Reason:
+
+Wrong class name or jar creation issue.
+
+❌ Error:
+javac not found
+Reason:
+
+Java not installed.
+
+🔥 EXTREMELY IMPORTANT CODE MANIPULATION QUESTIONS
+
+External may ask these.
+
+✅ MOST ASKED
+1. Remove combiner
+
+Delete:
+
+job.setCombinerClass(IntSumReducer.class);
+2. Change input filename
+input2.txt
+3. Change output folder
+output2
+4. Print different words
+
+Input:
+
+cat dog cat
+
+Output:
+
+cat 2
+dog 1
+5. Remove StringTokenizer
+
+Alternative:
+
+String[] words = value.toString().split(" ");
+6. Change mapper output value
+new IntWritable(5)
+7. Remove reducer
+
+Map-only job.
+
+🔥 ONE-LINE RAPID REVISION
+Question	Answer
+Hadoop?	big data framework
+HDFS?	distributed storage
+Mapper?	generates key-value pairs
+Reducer?	aggregates values
+Combiner?	mini reducer
+Output type?	key-value
+Why IntWritable?	serialization
+🔥 FINAL PRACTICAL FLOW
+Step	Command
+Create file	nano WordCount.java
+Compile	javac ...
+Create jar	jar -cvf ...
+Run job	hadoop jar ...
+View output	cat output/part-r-00000

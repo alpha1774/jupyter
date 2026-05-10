@@ -1,0 +1,470 @@
+PR5
+Q.Data Analytics II
+
+Implement logistic regression using Python/R to perform classification on Social_Network_Ads.csv dataset.
+Compute Confusion matrix to find TP, FP, TN, FN, Accuracy, Error rate, Precision, Recall on the given dataset.
+
+🔥 OVERALL AIM
+
+To classify whether a person purchases a product based on:
+
+Age
+EstimatedSalary
+
+using Logistic Regression.
+
+🔹 CELL 1
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix
+✅ Why imported?
+Library	Purpose
+pandas	dataset handling
+numpy	numerical operations
+matplotlib	visualization
+train_test_split	split dataset
+StandardScaler	feature scaling
+LogisticRegression	classification model
+confusion_matrix	evaluation
+🔥 VERY IMPORTANT VIVA
+Q. Why StandardScaler used?
+
+Because:
+
+Age and Salary ranges differ greatly
+scaling improves model performance
+Q. What is sklearn?
+
+Machine learning library in Python.
+
+🔥 MANIPULATION
+➜ Import only LogisticRegression
+from sklearn.linear_model import LogisticRegression
+🔹 CELL 2
+df = pd.read_csv("Social_Network_Ads.csv")
+
+df.head()
+✅ Why used?
+
+Loads dataset into dataframe.
+
+🔥 VIVA
+Q. What dataset used?
+
+Social_Network_Ads dataset.
+
+Q. What does dataset contain?
+
+User information:
+
+Age
+Salary
+Purchased
+🔥 MANIPULATION
+➜ Show last rows
+df.tail()
+➜ Show dimensions
+df.shape
+🔹 CELL 3
+df.info()
+
+df.describe()
+✅ Why info()?
+
+Shows:
+
+datatypes
+non-null values
+columns
+✅ Why describe()?
+
+Provides statistical summary.
+
+🔥 VERY IMPORTANT THEORY
+Difference between info() and describe()
+info()	describe()
+structure	statistics
+datatype	mean/std
+null count	min/max
+🔥 POSSIBLE VIVA
+Q. Why check dataset before training?
+
+To:
+
+understand data
+detect null values
+check datatype
+🔹 CELL 4
+print(df.columns)
+✅ Why used?
+
+To verify exact column names.
+
+Avoids KeyError.
+
+🔥 MANIPULATION
+➜ Print first column
+print(df.columns[0])
+🔹 CELL 5
+X = df[['Age', 'EstimatedSalary']]
+
+y = df['Purchased']
+✅ MOST IMPORTANT CELL
+Features and Target Selection
+✅ What is X?
+
+Independent/input variables.
+
+Features:
+
+Age
+EstimatedSalary
+✅ What is y?
+
+Dependent/target variable.
+
+Purchased
+🔥 VERY IMPORTANT THEORY
+What is classification?
+
+Predicting categories/classes.
+
+What type of problem is this?
+
+Binary classification.
+
+Output:
+
+0 or 1
+🔥 VIVA
+Q. Why single brackets for y?
+
+Creates Series.
+
+Q. Why double brackets for X?
+
+Creates DataFrame with multiple columns.
+
+🔥 MANIPULATION
+➜ Use only Age
+X = df[['Age']]
+➜ Change target
+y = df['Age']
+
+(This becomes wrong for classification.)
+
+🔹 CELL 6
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+✅ Why split dataset?
+
+To evaluate model on unseen data.
+
+✅ Why 75-25?
+75% training
+25% testing
+🔥 VERY IMPORTANT VIVA
+Q. What is training data?
+
+Used to train model.
+
+Q. What is testing data?
+
+Used to evaluate model.
+
+Q. What does random_state do?
+
+Ensures same split every run.
+
+🔥 MANIPULATION
+➜ Use 80-20 split
+test_size=0.2
+🔹 CELL 7
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+
+X_test = scaler.transform(X_test)
+✅ MOST IMPORTANT THEORY
+FEATURE SCALING
+✅ Why scaling needed?
+
+Because:
+
+Salary values are huge
+Age values are small
+
+Without scaling:
+
+large-value feature dominates
+🔥 VERY IMPORTANT VIVA
+Q. Difference between fit_transform and transform?
+fit_transform	transform
+learns + transforms	only transforms
+Q. Why fit only on training data?
+
+To avoid data leakage.
+
+🔥 THEORY
+Standardization Formula
+z=
+σ
+x−μ
+	​
+
+x
+μ
+σ
+z=
+σ
+x−μ
+	​
+
+≈1.2
+Φ(z)≈88.5%
+🔥 MANIPULATION
+➜ Scale only training data
+X_train = scaler.fit_transform(X_train)
+🔹 CELL 8
+model = LogisticRegression()
+
+model.fit(X_train, y_train)
+✅ MOST IMPORTANT CELL
+LOGISTIC REGRESSION TRAINING
+🔥 VERY IMPORTANT THEORY
+What is Logistic Regression?
+
+Supervised ML algorithm used for classification.
+
+🔥 Why called regression if classification?
+
+Because internally it uses regression equation to estimate probabilities.
+
+🔥 Sigmoid Function
+
+σ(x)=
+1+e
+−x
+1
+	​
+
+
+✅ Why sigmoid used?
+
+Converts output into:
+
+0 to 1 probability
+🔥 VIVA
+Q. What does fit() do?
+
+Trains model using training data.
+
+Q. Why Logistic Regression suitable?
+
+Because target is binary:
+
+0 or 1
+🔹 CELL 9
+y_pred = model.predict(X_test)
+✅ Why used?
+
+Predicts class labels.
+
+🔥 VIVA
+Q. Difference between fit() and predict()?
+fit()	predict()
+train model	predict outputs
+🔥 MANIPULATION
+➜ Predict single sample
+model.predict([X_test[0]])
+🔹 CELL 10
+cm = confusion_matrix(y_test, y_pred)
+✅ MOST IMPORTANT THEORY
+CONFUSION MATRIX
+
+Used to evaluate classification model.
+
+🔥 VERY IMPORTANT
+Structure
+	Predicted Positive	Predicted Negative
+Actual Positive	TP	FN
+Actual Negative	FP	TN
+🔥 VERY IMPORTANT VIVA
+Q. What is TP?
+
+Correct positive prediction.
+
+Q. What is TN?
+
+Correct negative prediction.
+
+Q. What is FP?
+
+Wrong positive prediction.
+
+Q. What is FN?
+
+Wrong negative prediction.
+
+🔥 MANIPULATION
+➜ Print confusion matrix
+print(cm)
+🔹 CELL 11
+TN = cm[0][0]
+FP = cm[0][1]
+FN = cm[1][0]
+TP = cm[1][1]
+✅ Why extracted separately?
+
+To calculate metrics manually.
+
+🔥 VERY IMPORTANT THEORY
+Why confusion matrix important?
+
+Because accuracy alone may mislead.
+
+🔹 CELL 12
+accuracy = (TP + TN) / (TP + TN + FP + FN)
+🔥 Accuracy Formula
+
+Accuracy=
+TP+TN+FP+FN
+TP+TN
+	​
+
+
+error_rate = 1 - accuracy
+🔥 Error Rate Formula
+
+Error Rate=1−Accuracy
+
+precision = TP / (TP + FP)
+🔥 Precision Formula
+
+Precision=
+TP+FP
+TP
+	​
+
+
+recall = TP / (TP + FN)
+🔥 Recall Formula
+
+Recall=
+TP+FN
+TP
+	​
+
+
+🔥 VERY IMPORTANT VIVA
+Q. What is accuracy?
+
+Correct predictions / total predictions.
+
+Q. What is precision?
+
+How many predicted positives are actually correct.
+
+Q. What is recall?
+
+Ability to detect actual positives.
+
+Q. High recall means?
+
+Fewer false negatives.
+
+Q. High precision means?
+
+Fewer false positives.
+
+🔥 MANIPULATION
+➜ Print only accuracy
+print(accuracy)
+➜ Print only precision
+print(precision)
+🔹 CELL 13
+df.head()
+✅ Why final output?
+
+Displays dataset.
+
+🔥 MOST IMPORTANT CONCEPTUAL QUESTIONS
+📘 THEORY VIVA
+Q. Difference between Linear and Logistic Regression?
+Linear Regression	Logistic Regression
+continuous output	categorical output
+regression	classification
+Q. What is supervised learning?
+
+Learning using labeled data.
+
+Q. What is overfitting?
+
+Model performs:
+
+well on training
+poorly on testing
+Q. What is underfitting?
+
+Model fails to learn patterns.
+
+Q. What is data leakage?
+
+Using testing information during training.
+
+Q. Why scaling important?
+
+Features have different ranges.
+
+🔥 VERY IMPORTANT ERROR QUESTIONS
+Q. Why “Unknown label type: continuous” error occurs?
+
+Wrong continuous target selected.
+
+Q. How fixed?
+y = df['Purchased']
+Q. Why shape mismatch occurs?
+
+Feature mismatch during prediction.
+
+🔥 EXTREMELY IMPORTANT CODE MANIPULATION QUESTIONS
+
+These are highly likely.
+
+✅ MOST ASKED
+1. Print columns
+print(df.columns)
+2. Print shape
+print(df.shape)
+3. Check null values
+print(df.isnull().sum())
+4. Predict one sample
+model.predict([X_test[0]])
+5. Print confusion matrix
+print(cm)
+6. Print unique classes
+print(y.unique())
+7. Change split size
+test_size=0.3
+8. Print TP only
+print(TP)
+9. Print recall only
+print(recall)
+10. Print accuracy only
+print(accuracy)
+🔥 LAST MINUTE REVISION TABLE
+Function	Purpose
+train_test_split()	split data
+StandardScaler()	scaling
+fit()	training
+predict()	prediction
+confusion_matrix()	evaluation
+accuracy	overall correctness
+precision	positive correctness
+recall	positive detection

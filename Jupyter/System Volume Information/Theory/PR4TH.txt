@@ -1,0 +1,475 @@
+PR 4
+Q. Data Analytics I Create a Linear Regression Model using Python/R to predict home prices using Boston Housing Dataset. The Boston Housing dataset contains information about various houses in Boston through different parameters. There are 506 samples and 14 feature variables in this dataset.
+
+To build a Linear Regression model for predicting house prices.
+
+Target:
+
+medv
+
+Dataset:
+Boston Housing Dataset.
+
+🔹 CELL 1
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+✅ Why imported?
+Library	Purpose
+pandas	dataset handling
+numpy	numerical operations
+matplotlib	plotting
+train_test_split	split data
+LinearRegression	ML model
+mean_squared_error	error calculation
+r2_score	accuracy evaluation
+🔥 VERY IMPORTANT VIVA
+Q. What is sklearn?
+
+Machine learning library in Python.
+
+Q. Why matplotlib used?
+
+To visualize actual vs predicted values.
+
+🔥 POSSIBLE MANIPULATION
+➜ Import only Linear Regression
+from sklearn.linear_model import LinearRegression
+🔹 CELL 2
+df = pd.read_csv("BostonHousing.csv")
+
+df.head()
+✅ Why used?
+
+Loads dataset into dataframe.
+
+🔥 VIVA
+Q. What dataset used?
+
+Boston Housing Dataset.
+
+Q. What dataset contains?
+
+House-related features:
+
+crime rate
+rooms
+tax
+area
+etc.
+🔥 VERY IMPORTANT
+Q. How many samples?
+
+506 rows.
+
+Q. How many features?
+
+13 independent variables.
+
+🔥 MANIPULATION
+➜ Show last rows
+df.tail()
+➜ Show dimensions
+df.shape
+🔹 CELL 3
+df.info()
+
+df.describe()
+✅ Why info()?
+
+Shows:
+
+datatype
+non-null count
+columns
+✅ Why describe()?
+
+Provides statistical summary.
+
+🔥 IMPORTANT THEORY
+Difference between info() and describe()
+info()	describe()
+structure	statistics
+datatype	mean/std
+null count	min/max
+🔥 POSSIBLE VIVA
+Q. Why check dataset info before training?
+
+To:
+
+detect null values
+check datatypes
+understand dataset
+🔹 CELL 4
+X = df.drop('medv', axis=1)
+
+y = df['medv']
+✅ MOST IMPORTANT CELL
+Features and Target Separation
+✅ What is X?
+
+Independent/input variables.
+
+Examples:
+
+RM
+LSTAT
+CRIM
+✅ What is y?
+
+Dependent/output variable.
+
+medv
+
+house price.
+
+🔥 VERY IMPORTANT THEORY
+What are features?
+
+Input variables used for prediction.
+
+What is target variable?
+
+Output variable to predict.
+
+🔥 VERY IMPORTANT VIVA
+Why dropped medv from X?
+
+Because medv is target.
+
+Model should not use answer itself as input.
+
+🔥 MANIPULATION
+➜ Use only one feature
+X = df[['RM']]
+➜ Change target variable
+y = df['RM']
+🔹 CELL 5
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+✅ MOST IMPORTANT THEORY
+TRAIN-TEST SPLIT
+✅ Why split data?
+
+To evaluate model performance on unseen data.
+
+✅ What is training data?
+
+Used to train model.
+
+✅ What is testing data?
+
+Used to evaluate model.
+
+🔥 VERY IMPORTANT VIVA
+Q. Why 80-20 split?
+80% training
+20% testing
+
+Balanced approach.
+
+Q. What does random_state do?
+
+Ensures same random split every run.
+
+🔥 MANIPULATION
+➜ Use 70-30 split
+test_size=0.3
+➜ Remove random_state
+train_test_split(X, y, test_size=0.2)
+🔹 CELL 6
+model = LinearRegression()
+
+model.fit(X_train, y_train)
+✅ MOST IMPORTANT CELL
+MODEL TRAINING
+✅ What is Linear Regression?
+
+Algorithm predicting continuous values using linear relationship.
+
+🔥 FORMULA
+y=mx+c
+m
+b
+-10
+-8
+-6
+-4
+-2
+2
+4
+6
+8
+10
+-10
+-5
+5
+10
+y-intercept
+x-intercept
+
+For multiple variables:
+
+y=b
+0
+	​
+
++b
+1
+	​
+
+x
+1
+	​
+
++b
+2
+	​
+
+x
+2
+	​
+
++⋯+b
+n
+	​
+
+x
+n
+	​
+
+
+🔥 VERY IMPORTANT VIVA
+Q. What does fit() do?
+
+Trains model using training data.
+
+Q. What happens during training?
+
+Model learns relationship between:
+
+inputs
+outputs
+🔥 MANIPULATION
+➜ Create another model
+model2 = LinearRegression()
+🔹 CELL 7
+y_pred = model.predict(X_test)
+✅ Why used?
+
+Predicts house prices for test data.
+
+🔥 VERY IMPORTANT
+Q. Difference between fit() and predict()?
+fit()	predict()
+trains model	gives predictions
+🔥 MANIPULATION
+➜ Predict single sample
+model.predict([X_test.iloc[0]])
+🔹 CELL 8
+mse = mean_squared_error(y_test, y_pred)
+
+r2 = r2_score(y_test, y_pred)
+✅ MOST IMPORTANT THEORY
+MODEL EVALUATION
+🔥 MSE Formula
+
+MSE=
+n
+1
+	​
+
+∑(y
+i
+	​
+
+−
+y
+i
+	​
+
+^
+	​
+
+)
+2
+
+🔥 R² Formula
+
+R
+2
+=1−
+SS
+tot
+	​
+
+SS
+res
+	​
+
+	​
+
+
+🔥 VERY IMPORTANT VIVA
+Q. What is MSE?
+
+Average squared prediction error.
+
+Q. What does low MSE mean?
+
+Better predictions.
+
+Q. What is R² score?
+
+Measures model accuracy.
+
+Range:
+
+0 to 1
+Q. Good R² value?
+
+Closer to:
+
+1
+🔥 MANIPULATION
+➜ Print only R²
+print(r2)
+➜ Print only MSE
+print(mse)
+🔹 CELL 9
+plt.scatter(y_test, y_pred)
+✅ MOST IMPORTANT GRAPH
+Actual vs Predicted Plot
+✅ Why scatter plot?
+
+To compare:
+
+actual values
+predicted values
+🔥 VERY IMPORTANT THEORY
+Good model graph?
+
+Points should roughly form straight line.
+
+🔥 VIVA
+Q. What does scatter plot show?
+
+Relationship between two variables.
+
+Q. Why linear pattern expected?
+
+Because Linear Regression assumes linear relationship.
+
+🔥 MANIPULATION
+➜ Change graph title
+plt.title("Boston Housing Prediction")
+➜ Change x-label
+plt.xlabel("Actual")
+🔹 CELL 10
+df.head()
+✅ Why final output?
+
+Displays dataset after processing.
+
+🔥 MOST IMPORTANT CONCEPTUAL QUESTIONS
+📘 THEORY VIVA
+Q. What is Machine Learning?
+
+System learns patterns from data automatically.
+
+Q. What is supervised learning?
+
+Learning using labeled data.
+
+Q. What type of ML is Linear Regression?
+
+Supervised learning.
+
+Q. Why regression problem?
+
+Because output is continuous.
+
+Example:
+
+house price
+Q. Difference between classification and regression?
+Classification	Regression
+categorical output	continuous output
+Q. What is overfitting?
+
+Model performs:
+
+well on training
+poorly on testing
+Q. What is underfitting?
+
+Model fails to learn patterns.
+
+Q. What is correlation?
+
+Relationship between variables.
+
+Q. Why Linear Regression used?
+
+Because relationship assumed linear.
+
+Q. What are coefficients?
+
+Impact/weight of each feature.
+
+🔥 VERY IMPORTANT ERROR QUESTIONS
+Q. Why shape mismatch error occurs?
+
+Features mismatch during prediction.
+
+Q. Why ValueError occurs?
+
+Wrong datatype or missing values.
+
+Q. Why split dataset?
+
+Without split:
+
+no proper evaluation possible
+🔥 EXTREMELY IMPORTANT CODE MANIPULATION QUESTIONS
+
+These are highly likely.
+
+✅ MOST ASKED
+1. Print columns
+print(df.columns)
+2. Print shape
+print(df.shape)
+3. Show null values
+print(df.isnull().sum())
+4. Show correlations
+print(df.corr())
+5. Print coefficients
+print(model.coef_)
+6. Print intercept
+print(model.intercept_)
+7. Predict one row
+model.predict([X_test.iloc[0]])
+8. Show actual values
+print(y_test.head())
+9. Show predicted values
+print(y_pred[:5])
+10. Use another test size
+test_size=0.3
+🔥 TOP 10 ONE-LINE ANSWERS
+Question	Answer
+What is Linear Regression?	Predicts continuous values
+Target variable?	medv
+fit()	trains model
+predict()	predicts output
+MSE	prediction error
+R²	model accuracy
+supervised learning?	labeled data
+regression?	continuous output
+training data?	learn model
+testing data?	evaluate model

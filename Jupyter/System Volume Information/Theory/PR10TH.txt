@@ -1,0 +1,413 @@
+PR10
+Q. Data Visualization III Download the Iris flower dataset or any other dataset into a DataFrame. (e.g., https://archive.ics.uci.edu/ml/datasets/Iris ). Scan the dataset and give the inference as:
+
+List down the features and their types (e.g., numeric, nominal) available in the dataset.
+Create a histogram for each feature in the dataset to illustrate the feature distributions.
+Create a boxplot for each feature in the dataset.
+Compare distributions and identify outliers.
+
+🔥 OVERALL AIM
+
+To:
+
+scan Iris dataset
+identify feature types
+visualize distributions
+detect outliers
+compare feature spreads
+
+using:
+
+Histograms
+Boxplots
+🔹 CELL 1
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+✅ Why imported?
+Library	Purpose
+pandas	dataset handling
+matplotlib	plotting
+seaborn	statistical visualization
+🔥 VERY IMPORTANT VIVA
+Q. Why seaborn used?
+
+For:
+
+attractive statistical plots
+easy visualization
+Q. Difference between matplotlib and seaborn?
+matplotlib	seaborn
+basic plotting	advanced/statistical plotting
+🔥 MANIPULATION
+➜ Import only matplotlib
+import matplotlib.pyplot as plt
+🔹 CELL 2
+df = pd.read_csv("iris.csv")
+
+df.head()
+✅ Why used?
+
+Loads Iris dataset into dataframe.
+
+🔥 VERY IMPORTANT VIVA
+Q. Which dataset used?
+
+Iris dataset.
+
+Q. Features in Iris dataset?
+sepal_length
+sepal_width
+petal_length
+petal_width
+species
+🔥 MANIPULATION
+➜ Show last rows
+df.tail()
+➜ Show dimensions
+df.shape
+🔹 CELL 3
+df.info()
+✅ Why info() used?
+
+Shows:
+
+columns
+datatype
+non-null count
+🔥 VERY IMPORTANT VIVA
+Q. Why inspect dataset before visualization?
+
+To:
+
+understand structure
+detect missing values
+identify datatypes
+🔹 CELL 4
+print(df.dtypes)
+✅ MOST IMPORTANT
+FEATURE TYPES
+✅ What are numeric features?
+
+Features containing numbers.
+
+Examples:
+
+sepal_length
+petal_width
+✅ What are nominal features?
+
+Categorical/text data.
+
+Example:
+
+species
+🔥 VERY IMPORTANT VIVA
+Q. Which feature is nominal?
+species
+Q. Which features are numeric?
+sepal_length
+sepal_width
+petal_length
+petal_width
+🔥 MANIPULATION
+➜ Print only dtypes
+df.dtypes
+🔹 CELL 5
+numeric_features = df.select_dtypes(
+    include=['float64', 'int64']
+).columns
+✅ MOST IMPORTANT
+select_dtypes()
+✅ Why used?
+
+Automatically selects numeric columns.
+
+🔥 VERY IMPORTANT VIVA
+Q. Why use select_dtypes()?
+
+Automatic feature selection.
+
+Useful for large datasets.
+
+nominal_features = df.select_dtypes(
+    include=['object']
+).columns
+✅ Why object datatype?
+
+Represents text/categorical data.
+
+🔥 MANIPULATION
+➜ Print numeric features
+print(numeric_features)
+➜ Print nominal features
+print(nominal_features)
+🔹 CELL 6
+df[numeric_features].hist(
+    figsize=(10,8),
+    edgecolor='black'
+)
+✅ MOST IMPORTANT
+HISTOGRAMS
+✅ What is histogram?
+
+Graph showing frequency distribution.
+
+🔥 VERY IMPORTANT VIVA
+Q. Why histograms used?
+
+To visualize feature distributions.
+
+Q. What does x-axis represent?
+
+Feature values.
+
+Q. What does y-axis represent?
+
+Frequency/count.
+
+Q. What are bins?
+
+Intervals grouping values.
+
+🔥 MANIPULATION
+➜ Change bins
+bins=20
+➜ Histogram for single feature
+plt.hist(df['sepal_length'])
+🔹 CELL 7
+sns.boxplot(data=df[numeric_features])
+✅ MOST IMPORTANT
+COMBINED BOXPLOT
+✅ Why used?
+
+Compares all feature distributions together.
+
+🔥 VERY IMPORTANT THEORY
+What boxplot shows?
+median
+quartiles
+spread
+outliers
+🔥 VERY IMPORTANT VIVA
+Q. What does line inside box represent?
+
+Median.
+
+Q. What does box represent?
+
+IQR.
+
+Q. What are whiskers?
+
+Spread of data outside quartiles.
+
+🔥 THEORY
+IQR Formula
+
+IQR=Q
+3
+	​
+
+−Q
+1
+	​
+
+
+🔥 MANIPULATION
+➜ Boxplot for single feature
+sns.boxplot(y=df['petal_length'])
+🔹 CELL 8
+for col in numeric_features:
+✅ Why loop used?
+
+Creates separate boxplot for every feature automatically.
+
+🔥 VERY IMPORTANT VIVA
+Q. Why individual boxplots useful?
+
+Detailed feature-wise analysis.
+
+🔥 MANIPULATION
+➜ Plot only one feature
+sns.boxplot(y=df['sepal_width'])
+🔹 CELL 9
+Q1 = df[col].quantile(0.25)
+
+Q3 = df[col].quantile(0.75)
+✅ MOST IMPORTANT
+OUTLIER DETECTION USING IQR
+🔥 THEORY
+Quartiles
+Quartile	Meaning
+Q1	25%
+Q2	50%
+Q3	75%
+🔥 VERY IMPORTANT
+IQR Formula
+
+IQR=Q
+3
+	​
+
+−Q
+1
+	​
+
+
+lower_bound = Q1 - 1.5 * IQR
+
+upper_bound = Q3 + 1.5 * IQR
+🔥 Outlier Bounds
+
+Lower Bound=Q
+1
+	​
+
+−1.5×IQR
+
+Upper Bound=Q
+3
+	​
+
++1.5×IQR
+
+🔥 VERY IMPORTANT VIVA
+Q. What are outliers?
+
+Extreme abnormal values.
+
+Q. Which feature showed outliers?
+
+Usually:
+
+sepal_width
+Q. Why IQR important?
+
+Measures spread and detects outliers.
+
+🔥 MANIPULATION
+➜ Print only IQR
+print(IQR)
+➜ Print outlier rows
+print(outliers)
+🔹 CELL 10
+print("Inference:")
+✅ Why inference written?
+
+To summarize observations from graphs.
+
+📊 IMPORTANT OBSERVATIONS
+
+These are VERY IMPORTANT because externals ask:
+
+“What inference did you get?”
+✅ Observation 1
+
+Most features show approximately normal distribution.
+
+✅ Observation 2
+
+Petal length and petal width show wider variation.
+
+✅ Observation 3
+
+Some outliers exist in sepal width.
+
+✅ Observation 4
+
+Histograms help understand frequency distribution.
+
+✅ Observation 5
+
+Boxplots clearly identify outliers and spread.
+
+🔥 MOST IMPORTANT CONCEPTUAL QUESTIONS
+📘 THEORY VIVA
+Q. What is Data Visualization?
+
+Graphical representation of data.
+
+Q. Why visualization important?
+
+Helps identify:
+
+patterns
+trends
+outliers
+relationships
+Q. Difference between numeric and nominal data?
+Numeric	Nominal
+numbers	categories
+Q. Difference between histogram and boxplot?
+Histogram	Boxplot
+frequency distribution	statistical summary
+Q. Why compare distributions?
+
+To understand variability and unusual patterns.
+
+Q. Why perform visualization before ML?
+
+To understand:
+
+data quality
+patterns
+outliers
+🔥 VERY IMPORTANT ERROR QUESTIONS
+Q. Why correlation error occurs?
+
+Non-numeric columns included.
+
+Q. Why ValueError occurs?
+
+Wrong column names.
+
+Q. Why select_dtypes() used?
+
+To select numeric columns automatically.
+
+🔥 EXTREMELY IMPORTANT CODE MANIPULATION QUESTIONS
+
+These are highly likely.
+
+✅ MOST ASKED
+1. Print columns
+print(df.columns)
+2. Print shape
+print(df.shape)
+3. Show null values
+print(df.isnull().sum())
+4. Plot histogram
+plt.hist(df['petal_length'])
+5. Plot boxplot
+sns.boxplot(y=df['sepal_width'])
+6. Print numeric features
+print(numeric_features)
+7. Print nominal features
+print(nominal_features)
+8. Print outliers
+print(outliers)
+9. Print IQR
+print(IQR)
+10. Change figure size
+plt.figure(figsize=(12,6))
+🔥 LAST MINUTE REVISION TABLE
+Graph	Purpose
+Histogram	frequency distribution
+Boxplot	spread + outliers
+Concept	Meaning
+Median	middle value
+Quartiles	divide data
+IQR	Q3 − Q1
+Outlier	abnormal value
+Numeric feature	numerical data
+Nominal feature	categorical data
+🔥 ONE-LINE RAPID REVISION
+Question	Answer
+What is histogram?	frequency graph
+What is boxplot?	spread + outliers
+Line inside box?	median
+Box represents?	IQR
+Outliers?	extreme values
+Which feature nominal?	species
+Which feature had outliers?	sepal_width

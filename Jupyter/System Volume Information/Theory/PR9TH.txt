@@ -1,0 +1,332 @@
+PR9
+Q. Data Visualization II
+
+Use the inbuilt dataset 'titanic' as used in the above problem. Plot a box plot for distribution of age with respect to each gender along with the information about whether they survived or not. (Column names : 'sex' and 'age')
+Write observations on the inference from the above statistics.
+
+🔥 OVERALL AIM
+
+To analyze:
+
+Age distribution based on:
+Gender (sex)
+Survival (survived)
+
+using:
+
+Boxplot
+🔹 CELL 1
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+✅ Why imported?
+Library	Purpose
+pandas	data handling
+matplotlib	plotting
+seaborn	statistical visualization
+🔥 VERY IMPORTANT VIVA
+Q. Why seaborn used?
+
+Because seaborn provides:
+
+attractive graphs
+easy statistical plots
+simple syntax
+Q. Difference between matplotlib and seaborn?
+matplotlib	seaborn
+basic plotting	statistical plotting
+more coding	easier & attractive
+🔥 MANIPULATION
+➜ Import only seaborn
+import seaborn as sns
+🔹 CELL 2
+df = sns.load_dataset('titanic')
+
+df.head()
+✅ Why used?
+
+Loads Titanic dataset from seaborn.
+
+🔥 VERY IMPORTANT VIVA
+Q. Which dataset used?
+
+Titanic dataset.
+
+Q. How many rows in Titanic dataset?
+
+891 rows.
+
+Q. What dataset contains?
+
+Passenger details:
+
+age
+gender
+fare
+class
+survival
+🔥 MANIPULATION
+➜ Show last rows
+df.tail()
+➜ Show dimensions
+df.shape
+🔹 CELL 3
+df.info()
+✅ Why info() used?
+
+Shows:
+
+columns
+datatype
+non-null values
+🔥 VERY IMPORTANT VIVA
+Q. Why inspect dataset before plotting?
+
+To:
+
+understand data
+detect null values
+check datatypes
+Q. Which column contains age?
+age
+Q. Which column contains gender?
+sex
+🔹 CELL 4
+plt.figure(figsize=(8,6))
+✅ Why figsize used?
+
+Controls graph size.
+
+🔥 VIVA
+Q. What does figsize=(8,6) mean?
+width = 8
+height = 6
+sns.boxplot(
+    x='sex',
+    y='age',
+    hue='survived',
+    data=df
+)
+✅ MOST IMPORTANT CELL
+BOXPLOT ANALYSIS
+✅ What is boxplot?
+
+Graph showing:
+
+median
+quartiles
+spread
+outliers
+🔥 VERY IMPORTANT THEORY
+Boxplot Components
+Component	Meaning
+line inside box	median
+box	IQR
+whiskers	data spread
+dots outside	outliers
+🔥 VERY IMPORTANT THEORY
+IQR Formula
+
+IQR=Q
+3
+	​
+
+−Q
+1
+	​
+
+
+🔥 VERY IMPORTANT VIVA
+Q. What is quartile?
+
+Divides data into 4 equal parts.
+
+Q. What is Q1?
+
+25th percentile.
+
+Q. What is Q3?
+
+75th percentile.
+
+Q. What is median?
+
+Middle value of sorted data.
+
+Q. What are outliers?
+
+Extreme values far from normal observations.
+
+Q. How are outliers shown?
+
+As dots outside whiskers.
+
+🔥 MOST IMPORTANT
+What does hue='survived' do?
+
+Separates:
+
+survived
+non-survived
+
+using different colors.
+
+🔥 VERY IMPORTANT VIVA
+Q. Which gender survived more?
+
+Females.
+
+Q. Which age group survived more?
+
+Younger passengers.
+
+🔥 MANIPULATION
+➜ Remove hue
+sns.boxplot(x='sex', y='age', data=df)
+➜ Change x and y
+sns.boxplot(x='pclass', y='fare', data=df)
+➜ Change graph title
+plt.title("Titanic Boxplot")
+➜ Change figure size
+plt.figure(figsize=(10,5))
+🔹 CELL 5
+df[['sex', 'age', 'survived']].head()
+✅ Why used?
+
+Displays only relevant columns used in graph.
+
+🔥 VERY IMPORTANT VIVA
+Q. Why select only needed columns?
+
+Makes analysis simpler and focused.
+
+📊 OBSERVATIONS / INFERENCE
+
+These are EXTREMELY IMPORTANT because externals ask:
+
+“What inference did you get?”
+✅ Observation 1
+
+Female passengers had higher survival rates.
+
+✅ Observation 2
+
+Younger passengers survived more frequently.
+
+✅ Observation 3
+
+Male passengers show wider age distribution.
+
+✅ Observation 4
+
+Some outliers exist in age distribution.
+
+✅ Observation 5
+
+Median age differs between survived and non-survived passengers.
+
+🔥 MOST IMPORTANT CONCEPTUAL QUESTIONS
+📘 THEORY VIVA
+Q. What is Data Visualization?
+
+Graphical representation of data.
+
+Q. Why visualization important?
+
+Helps identify:
+
+trends
+patterns
+outliers
+relationships
+Q. What is EDA?
+
+Exploratory Data Analysis.
+
+Understanding dataset before ML.
+
+Q. Why use boxplot?
+
+Because it quickly summarizes:
+
+distribution
+spread
+outliers
+Q. What does wider box indicate?
+
+Higher variability.
+
+Q. What does narrow box indicate?
+
+Less variability.
+
+Q. Difference between histogram and boxplot?
+Histogram	Boxplot
+frequency distribution	statistical summary
+bars	quartiles
+Q. Difference between countplot and boxplot?
+Countplot	Boxplot
+counts categories	shows distribution
+🔥 VERY IMPORTANT ERROR QUESTIONS
+Q. Why graph not displayed?
+
+Missing:
+
+plt.show()
+Q. Why ValueError occurs?
+
+Wrong column names.
+
+Q. Why some values missing in plot?
+
+Because:
+
+age
+
+contains null values.
+
+🔥 EXTREMELY IMPORTANT CODE MANIPULATION QUESTIONS
+
+These are highly likely.
+
+✅ MOST ASKED
+1. Print columns
+print(df.columns)
+2. Print shape
+print(df.shape)
+3. Show null values
+print(df.isnull().sum())
+4. Plot simple boxplot
+sns.boxplot(y=df['age'])
+5. Plot boxplot with hue
+sns.boxplot(x='sex', y='age', hue='survived', data=df)
+6. Change graph title
+plt.title("Age Distribution")
+7. Change graph size
+plt.figure(figsize=(12,6))
+8. Plot histogram instead
+plt.hist(df['age'].dropna())
+9. Plot countplot
+sns.countplot(x='sex', data=df)
+10. Show selected columns
+df[['sex','age','survived']]
+🔥 LAST MINUTE REVISION TABLE
+Graph	Purpose
+Boxplot	spread + outliers
+Histogram	frequency distribution
+Countplot	category counts
+Concept	Meaning
+Median	middle value
+Quartiles	divide data
+IQR	Q3 − Q1
+Outlier	abnormal value
+Hue	category separation
+🔥 ONE-LINE RAPID REVISION
+Question	Answer
+What is boxplot?	distribution + outliers
+Line inside box?	median
+Box represents?	IQR
+Outliers?	extreme values
+hue used for?	category separation
+Which gender survived more?	females
+Which age group survived more?	younger passengers

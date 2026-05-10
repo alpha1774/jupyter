@@ -1,0 +1,373 @@
+PR7
+Q. Text Analytics
+
+Extract Sample document and apply following document preprocessing methods: Tokenization, POS Tagging, stop words removal, Stemming and Lemmatization.
+Create representation of document by calculating Term Frequency and Inverse Document Frequency.
+
+🔥 OVERALL AIM
+
+To preprocess text using NLP techniques and convert text into numerical representation using:
+
+TF-IDF
+🔹 CELL 1
+import nltk
+
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+from nltk import pos_tag
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+✅ Why imported?
+Library	Purpose
+nltk	NLP processing
+word_tokenize	tokenization
+stopwords	remove common words
+PorterStemmer	stemming
+WordNetLemmatizer	lemmatization
+pos_tag	POS tagging
+TfidfVectorizer	TF-IDF representation
+🔥 VERY IMPORTANT VIVA
+Q. What is NLTK?
+
+Natural Language Toolkit used for NLP tasks.
+
+Q. What is Scikit-learn used for?
+
+Machine learning and vectorization.
+
+🔥 MANIPULATION
+➜ Import only tokenizer
+from nltk.tokenize import word_tokenize
+🔹 CELL 2
+nltk.download('punkt')
+nltk.download('punkt_tab')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('stopwords')
+nltk.download('wordnet')
+✅ Why download needed?
+
+NLTK resources are not included by default.
+
+🔥 VERY IMPORTANT VIVA
+Q. Why LookupError occurs?
+
+Missing NLTK resources.
+
+Q. How fixed?
+
+Using:
+
+nltk.download()
+🔥 MANIPULATION
+➜ Download only stopwords
+nltk.download('stopwords')
+🔹 CELL 3
+text = """
+Text analytics is the process of converting unstructured text into meaningful data.
+Natural Language Processing helps computers understand human language.
+"""
+✅ Why sample text created?
+
+To perform NLP preprocessing.
+
+🔥 VERY IMPORTANT THEORY
+What is unstructured data?
+
+Data without fixed format.
+
+Examples:
+
+text
+emails
+reviews
+🔥 VIVA
+Q. What is NLP?
+
+Natural Language Processing.
+
+Helps computers understand human language.
+
+🔹 CELL 4
+tokens = word_tokenize(text)
+✅ MOST IMPORTANT
+TOKENIZATION
+✅ What is tokenization?
+
+Splitting text into smaller units.
+
+✅ What are tokens?
+
+Individual words/symbols.
+
+Example:
+
+['Text', 'analytics', 'is']
+🔥 VERY IMPORTANT VIVA
+Q. Why tokenization important?
+
+First preprocessing step.
+
+Makes text manageable.
+
+🔥 MANIPULATION
+➜ Tokenize custom sentence
+word_tokenize("I love NLP")
+🔹 CELL 5
+pos_tags = pos_tag(tokens)
+✅ MOST IMPORTANT
+POS TAGGING
+✅ What is POS tagging?
+
+Assigning grammatical labels.
+
+🔥 Common Tags
+Tag	Meaning
+NN	noun
+VB	verb
+JJ	adjective
+🔥 VERY IMPORTANT VIVA
+Q. Why POS tagging useful?
+
+Helps understand sentence structure.
+
+Q. Example of POS tagging?
+dog → noun
+run → verb
+🔥 MANIPULATION
+➜ POS tag another sentence
+pos_tag(word_tokenize("Python is easy"))
+🔹 CELL 6
+stop_words = set(stopwords.words('english'))
+✅ MOST IMPORTANT
+STOP WORDS
+✅ What are stop words?
+
+Frequently occurring words with little meaning.
+
+Examples:
+
+is
+the
+of
+🔥 VERY IMPORTANT VIVA
+Q. Why remove stop words?
+
+Reduces unnecessary words.
+
+Improves efficiency.
+
+🔥 THEORY
+Why set() used?
+
+Faster searching/checking.
+
+filtered_tokens = [
+    word for word in tokens
+    if word.lower() not in stop_words
+]
+✅ Why lower() used?
+
+Ensures case-insensitive comparison.
+
+🔥 MANIPULATION
+➜ Add custom stopword
+stop_words.add("text")
+🔹 CELL 7
+stemmer = PorterStemmer()
+✅ MOST IMPORTANT
+STEMMING
+✅ What is stemming?
+
+Reducing words to root form using rules.
+
+🔥 Example
+running → run
+🔥 VERY IMPORTANT VIVA
+Q. Which stemmer used?
+
+PorterStemmer.
+
+Q. Disadvantage of stemming?
+
+May create invalid words.
+
+🔥 MANIPULATION
+➜ Stem one word
+stemmer.stem("playing")
+🔹 CELL 8
+lemmatizer = WordNetLemmatizer()
+✅ MOST IMPORTANT
+LEMMATIZATION
+✅ What is lemmatization?
+
+Converts words into meaningful dictionary forms.
+
+🔥 Example
+better → good
+🔥 VERY IMPORTANT THEORY
+Difference between stemming and lemmatization
+Stemming	Lemmatization
+rule-based	dictionary-based
+faster	more accurate
+may produce invalid words	meaningful words
+🔥 VIVA
+Q. Which is more accurate?
+
+Lemmatization.
+
+🔥 MANIPULATION
+➜ Lemmatize single word
+lemmatizer.lemmatize("cars")
+🔹 CELL 9
+documents = [
+    "Text analytics converts text into data",
+    "NLP helps computers understand language",
+    "Text preprocessing improves text analysis"
+]
+✅ Why multiple documents?
+
+TF-IDF compares word importance across documents.
+
+vectorizer = TfidfVectorizer()
+
+tfidf_matrix = vectorizer.fit_transform(documents)
+✅ MOST IMPORTANT THEORY
+TF-IDF
+🔥 What is TF?
+
+Term Frequency.
+
+How often word appears in document.
+
+🔥 TF Formula
+
+TF=
+Total terms in document
+Number of times term appears
+	​
+
+
+🔥 What is IDF?
+
+Inverse Document Frequency.
+
+Measures word importance across documents.
+
+🔥 IDF Formula
+
+IDF=log
+df
+N
+	​
+
+
+🔥 What is TF-IDF?
+
+Numerical representation of text importance.
+
+🔥 TF-IDF Formula
+
+TF-IDF=TF×IDF
+
+🔥 VERY IMPORTANT VIVA
+Q. Why TF-IDF used?
+
+Converts text into machine-readable numeric form.
+
+Q. What happens if word appears in all documents?
+
+IDF becomes low.
+
+Word becomes less important.
+
+Q. What does fit_transform() do?
+
+Learns vocabulary + transforms text.
+
+🔥 MANIPULATION
+➜ Add another document
+documents.append("Machine learning uses data")
+➜ Print feature names
+vectorizer.get_feature_names_out()
+🔹 CELL 10
+print("Text Analytics Completed Successfully")
+✅ Why final message?
+
+Indicates successful execution.
+
+🔥 MOST IMPORTANT CONCEPTUAL QUESTIONS
+📘 THEORY VIVA
+Q. What is Text Analytics?
+
+Extracting meaningful information from text.
+
+Q. What is NLP?
+
+Branch of AI dealing with human language.
+
+Q. Applications of NLP?
+chatbots
+translation
+spam filtering
+sentiment analysis
+Q. Difference between structured and unstructured data?
+Structured	Unstructured
+organized	no fixed format
+tables	text/images
+Q. Why preprocessing important?
+
+Cleans text and improves analysis.
+
+Q. What is corpus?
+
+Collection of text documents.
+
+🔥 VERY IMPORTANT ERROR QUESTIONS
+Q. Why LookupError occurs?
+
+Missing NLTK resources.
+
+Q. Why punkt_tab downloaded?
+
+Tokenizer dependency.
+
+Q. Why TF-IDF matrix sparse?
+
+Most words absent in many documents.
+
+🔥 EXTREMELY IMPORTANT CODE MANIPULATION QUESTIONS
+
+These are highly likely.
+
+✅ MOST ASKED
+1. Tokenize another sentence
+word_tokenize("Data Science is fun")
+2. Remove stopwords manually
+[word for word in tokens if word not in stop_words]
+3. Stem a word
+stemmer.stem("running")
+4. Lemmatize a word
+lemmatizer.lemmatize("cars")
+5. Print POS tags
+print(pos_tags)
+6. Print TF-IDF matrix
+print(tfidf_matrix.toarray())
+7. Print feature names
+print(vectorizer.get_feature_names_out())
+8. Add new document
+documents.append("AI is powerful")
+9. Print tokens
+print(tokens)
+10. Print filtered tokens
+print(filtered_tokens)
+🔥 LAST MINUTE REVISION TABLE
+Concept	Purpose
+Tokenization	split text
+POS tagging	grammar tagging
+Stopword removal	remove common words
+Stemming	root forms
+Lemmatization	meaningful base forms
+TF	word frequency
+IDF	word importance
+TF-IDF	numerical representation

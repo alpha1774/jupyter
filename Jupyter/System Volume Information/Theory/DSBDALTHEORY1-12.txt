@@ -1,0 +1,278 @@
+📘 DSBDA / Big Data Practical Viva Theory Answers (PR1–PR12)
+🔥 PR1 — Data Wrangling I (Titanic Dataset)
+Q. What is Data Wrangling?
+
+Data wrangling is the process of cleaning and transforming raw data into a usable format. It involves handling missing values, correcting inconsistencies, removing duplicates, and converting datatypes. Real-world datasets are usually noisy and incomplete, so wrangling improves data quality. It is an important preprocessing step before machine learning or analysis.
+
+Q. What are missing values?
+
+Missing values are data entries that are empty or unavailable in a dataset. They may occur due to human error, sensor failure, or incomplete records. Missing values can reduce model accuracy and create incorrect analysis results. Common methods to handle them are mean, median, mode filling, or row deletion.
+
+Q. What is normalization?
+
+Normalization is a feature scaling technique used to bring data values into a common range, usually between 0 and 1. It prevents large-value features from dominating smaller-value features. It improves machine learning model performance and convergence speed. Min-Max normalization is the most common normalization method.
+
+Q. Difference between normalization and standardization?
+
+Normalization scales data to a fixed range such as 0–1. Standardization transforms data so that mean becomes 0 and standard deviation becomes 1. Normalization is useful when data has bounded values. Standardization is preferred when data follows a Gaussian distribution.
+
+🔥 PR2 — Data Wrangling II (Outlier Handling)
+Q. What are outliers?
+
+Outliers are abnormal or extreme data values that differ significantly from other observations. They may occur due to data entry errors or rare events. Outliers can affect statistical analysis and machine learning models. Boxplots and IQR methods are commonly used for outlier detection.
+
+Q. What is IQR?
+
+IQR stands for Interquartile Range and measures the spread of middle 50% of data. It is calculated as Q3 − Q1. IQR helps identify variability and detect outliers. Values below Q1−1.5×IQR or above Q3+1.5×IQR are considered outliers.
+
+IQR=Q
+3
+	​
+
+−Q
+1
+	​
+
+
+Q. What is log transformation?
+
+Log transformation converts skewed data into a more normal distribution using logarithmic functions. It reduces the effect of large values and compresses data range. It improves visualization and machine learning performance. log1p() is preferred because it safely handles zero values.
+
+🔥 PR3 — Descriptive Statistics
+Q. What is descriptive statistics?
+
+Descriptive statistics is the process of summarizing and understanding data using numerical measures. It includes mean, median, mode, variance, and standard deviation. It helps identify distribution, spread, and central tendency of data. It is the first step before predictive analytics.
+
+Q. What is mean?
+
+Mean is the average value of a dataset obtained by dividing the sum of all observations by total number of observations. It represents the center of data distribution. Mean is highly affected by outliers. It is widely used in statistical analysis.
+
+x
+ˉ
+=
+n
+∑x
+	​
+
+
+Q. What is standard deviation?
+
+Standard deviation measures how much data values deviate from the mean. A low standard deviation means values are closely clustered. A high standard deviation means values are widely spread. It is useful for understanding variability in data.
+
+σ=
+N
+∑(x−μ)
+2
+	​
+
+	​
+
+
+🔥 PR4 — Linear Regression
+Q. What is Linear Regression?
+
+Linear Regression is a supervised machine learning algorithm used to predict continuous values. It establishes a linear relationship between independent variables and dependent variables. It is commonly used for prediction and forecasting tasks. The model tries to minimize prediction error.
+
+y=mx+c
+m
+b
+-10
+-8
+-6
+-4
+-2
+2
+4
+6
+8
+10
+-10
+-5
+5
+10
+y-intercept
+x-intercept
+Q. What is supervised learning?
+
+Supervised learning is a machine learning approach where models are trained using labeled data. Input data and correct outputs are already known. The model learns relationships between inputs and outputs. Regression and classification are major supervised learning techniques.
+
+Q. What is MSE?
+
+Mean Squared Error (MSE) measures average squared difference between actual and predicted values. Lower MSE indicates better prediction accuracy. It penalizes larger errors more heavily due to squaring. It is commonly used in regression evaluation.
+
+MSE=
+n
+1
+	​
+
+∑(y
+i
+	​
+
+−
+y
+i
+	​
+
+^
+	​
+
+)
+2
+
+Q. What is R² Score?
+
+R² score measures how well the regression model explains variability in data. Its value ranges from 0 to 1. Higher values indicate better model performance. An R² score close to 1 means predictions closely match actual values.
+
+🔥 PR5 — Logistic Regression
+Q. What is Logistic Regression?
+
+Logistic Regression is a supervised machine learning algorithm used for classification problems. It predicts probabilities and class labels such as 0 or 1. It uses a sigmoid function to convert outputs into probability values. It is widely used in binary classification tasks.
+
+σ(x)=
+1+e
+−x
+1
+	​
+
+
+Q. What is confusion matrix?
+
+A confusion matrix is a table used to evaluate classification models. It compares actual values with predicted values. It contains TP, TN, FP, and FN values. It helps calculate accuracy, precision, and recall.
+
+Q. What is precision?
+
+Precision measures how many predicted positive cases are actually correct. It is important when false positives are costly. High precision means fewer incorrect positive predictions. It is widely used in medical and spam filtering systems.
+
+Precision=
+TP+FP
+TP
+	​
+
+
+Q. What is recall?
+
+Recall measures the ability of a model to correctly identify actual positive cases. It is important when false negatives are dangerous. High recall means fewer missed positive cases. It is useful in fraud detection and disease diagnosis.
+
+Recall=
+TP+FN
+TP
+	​
+
+
+🔥 PR6 — Naïve Bayes
+Q. What is Naïve Bayes?
+
+Naïve Bayes is a probabilistic machine learning algorithm based on Bayes Theorem. It assumes that all features are independent from each other. It is fast, simple, and effective for classification tasks. It performs well on text classification and spam filtering problems.
+
+Q. What is Bayes Theorem?
+
+Bayes Theorem calculates conditional probability of an event based on prior knowledge. It is the foundation of Naïve Bayes classification. It updates probability after receiving new evidence. It is widely used in probability and statistics.
+
+P(A∣B)=
+P(B)
+P(B∣A)P(A)
+	​
+
+P(A)
+P(B∣A)
+P(B∣¬A)
+P(A∣B)=
+P(B)
+P(B∣A)P(A)
+	​
+
+≈0.68,P(B)≈0.25
+P(B)=0.25
+P(B|A)P(A)=0.17
+P(A|B)~0.68
+Posterior = useful evidence / total evidence
+Q. Why called Naïve Bayes?
+
+It is called “Naïve” because it assumes all features are independent of each other. In real-world datasets this assumption may not always hold true. However, despite this simplification, the algorithm performs surprisingly well. This assumption also makes computation faster.
+
+🔥 PR7 — NLP & TF-IDF
+Q. What is NLP?
+
+Natural Language Processing (NLP) is a branch of Artificial Intelligence that enables computers to understand and process human language. It combines computer science and linguistics. NLP is used in chatbots, translation, sentiment analysis, and speech recognition. It helps machines interact naturally with humans.
+
+Q. What is tokenization?
+
+Tokenization is the process of splitting text into smaller units called tokens. Tokens may be words, sentences, or characters. It is the first step in NLP preprocessing. Tokenization helps simplify text analysis and processing.
+
+Q. Difference between stemming and lemmatization?
+
+Stemming removes suffixes using simple rules and may produce invalid words. Lemmatization converts words into meaningful dictionary forms using vocabulary and grammar rules. Stemming is faster but less accurate. Lemmatization is slower but produces better linguistic results.
+
+Q. What is TF-IDF?
+
+TF-IDF stands for Term Frequency–Inverse Document Frequency. It converts text into numerical values representing word importance. TF measures frequency within a document, while IDF reduces importance of common words. It is widely used in search engines and text mining.
+
+TF-IDF=TF×IDF
+
+🔥 PR8 — Data Visualization I
+Q. What is Data Visualization?
+
+Data visualization is the graphical representation of data using charts and plots. It helps understand trends, patterns, and relationships quickly. Visualization improves data interpretation and decision-making. Common graphs include histograms, boxplots, and heatmaps.
+
+Q. What is histogram?
+
+A histogram is a graph used to show frequency distribution of continuous data. Data is grouped into intervals called bins. It helps identify skewness and distribution shape. Histograms are useful for analyzing numeric variables.
+
+Q. What is correlation?
+
+Correlation measures the relationship between two variables. Its value ranges from −1 to +1. Positive correlation means variables increase together, while negative correlation means one decreases as the other increases. Correlation helps identify relationships in datasets.
+
+−1≤r≤1
+
+🔥 PR9 — Data Visualization II
+Q. What is boxplot?
+
+A boxplot is a statistical graph used to visualize data distribution. It displays median, quartiles, spread, and outliers. It is useful for comparing multiple groups quickly. Boxplots are commonly used in exploratory data analysis.
+
+Q. What are quartiles?
+
+Quartiles divide sorted data into four equal parts. Q1 represents 25th percentile, Q2 represents median, and Q3 represents 75th percentile. Quartiles help understand spread and distribution of data. They are important in boxplot analysis.
+
+🔥 PR10 — Data Visualization III
+Q. Difference between numeric and nominal data?
+
+Numeric data contains measurable numerical values such as age or salary. Nominal data represents categories or labels such as gender or species. Numeric data can be mathematically analyzed, while nominal data is mainly used for grouping and classification.
+
+Q. Why perform visualization before ML?
+
+Visualization helps understand data quality and structure before applying machine learning. It identifies missing values, outliers, trends, and relationships. Good visualization improves preprocessing and feature selection. It reduces chances of training poor-quality models.
+
+🔥 PR11 — Hadoop WordCount
+Q. What is Hadoop?
+
+Hadoop is an open-source framework for distributed storage and processing of big data. It uses HDFS for storage and MapReduce for processing. Hadoop can process huge datasets across multiple machines. It provides scalability and fault tolerance.
+
+Q. What is MapReduce?
+
+MapReduce is a programming model used for parallel processing of large datasets. It consists of Mapper and Reducer phases. Mapper generates key-value pairs, while Reducer aggregates results. It enables distributed data processing efficiently.
+
+Q. What is Mapper?
+
+Mapper is the first phase of MapReduce that processes input data and generates intermediate key-value pairs. It works independently on chunks of data. Mapper output is passed to shuffle and sort phase. It enables parallel processing in Hadoop.
+
+Q. What is Reducer?
+
+Reducer is the second phase of MapReduce that aggregates values having the same key. It performs summarization operations like counting and summing. Reducer generates final output. It helps combine distributed results into meaningful information.
+
+Q. What is Combiner?
+
+Combiner is a mini reducer that runs before the Reducer phase. It reduces intermediate data transferred across the network. This improves Hadoop performance and efficiency. It is optional but useful for optimization.
+
+🔥 PR12 — Distributed Log Processing
+Q. What is distributed application?
+
+A distributed application runs across multiple computers or nodes connected through a network. Each node performs part of the computation. Distributed systems improve scalability, reliability, and performance. Hadoop applications are examples of distributed applications.
+
+Q. What is log file processing?
+
+Log file processing means analyzing system or application logs to extract meaningful information. Logs contain events, errors, warnings, and activity details. Processing helps in debugging, monitoring, and security analysis. Hadoop MapReduce is useful for handling huge log files efficiently.
+
+Q. Why use Hadoop for log analysis?
+
+Hadoop can process extremely large log datasets in parallel across multiple machines. It improves speed and scalability compared to traditional systems. MapReduce divides logs into chunks for distributed processing. It is widely used in big data analytics and monitoring systems.

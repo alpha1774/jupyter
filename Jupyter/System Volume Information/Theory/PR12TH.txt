@@ -1,0 +1,389 @@
+PR12
+This practical is:
+
+📘 Distributed Application using Hadoop MapReduce — Log File Processing
+
+Main concepts:
+
+Distributed Computing
+Hadoop
+MapReduce
+Log Analysis
+Mapper
+Reducer
+Combiner
+
+Your code is already correct and standard for externals.
+Now I’ll explain:
+
+how to run
+code explanation
+theory
+viva
+code manipulation external may ask
+🔥 AIM OF PRACTICAL
+
+To process:
+
+System Log Files
+
+and count occurrences of:
+
+ERROR
+INFO
+WARN
+
+using:
+
+Hadoop MapReduce
+🔥 INPUT
+INFO User login successful
+ERROR Database connection failed
+WARN Memory usage high
+INFO File uploaded
+ERROR Timeout occurred
+INFO User logout
+WARN Disk space low
+🔥 EXPECTED OUTPUT
+ERROR 2
+INFO 3
+WARN 2
+🔥 WHAT IS LOG FILE?
+
+A file storing:
+
+system events
+errors
+warnings
+activities
+🔥 WHY LOG ANALYSIS IMPORTANT?
+
+Used for:
+
+debugging
+monitoring
+security analysis
+performance tracking
+🔥 HOW MAPREDUCE WORKS HERE
+Step 1 — Mapper
+
+Reads:
+
+ERROR Database connection failed
+
+Outputs:
+
+(ERROR,1)
+Step 2 — Shuffle & Sort
+
+Groups:
+
+(ERROR,1)
+(ERROR,1)
+Step 3 — Reducer
+
+Outputs:
+
+(ERROR,2)
+🔥 HOW TO RUN THIS PRACTICAL
+
+Usually done in:
+
+Ubuntu/Linux
+Hadoop VM
+VMware Ubuntu
+WSL
+
+Using:
+
+Terminal
+✅ STEP 1 — Create Java File
+
+Open terminal.
+
+Run:
+
+nano LogProcessor.java
+
+Paste full code.
+
+Save:
+
+CTRL + O
+ENTER
+CTRL + X
+✅ STEP 2 — Create Input File
+
+Run:
+
+nano log.txt
+
+Paste:
+
+INFO User login successful
+ERROR Database connection failed
+WARN Memory usage high
+INFO File uploaded
+ERROR Timeout occurred
+INFO User logout
+WARN Disk space low
+
+Save and exit.
+
+✅ STEP 3 — Compile Java Code
+
+Run:
+
+javac -classpath `hadoop classpath` -d log_classes LogProcessor.java
+🔥 WHAT THIS DOES?
+Part	Meaning
+javac	Java compiler
+hadoop classpath	Hadoop libraries
+-d	output folder
+log_classes	stores compiled classes
+✅ STEP 4 — Create JAR
+
+Run:
+
+jar -cvf logprocessor.jar -C log_classes/ .
+🔥 WHY JAR FILE?
+
+Hadoop executes:
+
+JAR files
+🔥 WHAT IS JAR?
+
+Java ARchive containing compiled classes.
+
+✅ STEP 5 — Run Hadoop Job
+
+Run:
+
+hadoop jar logprocessor.jar LogProcessor log.txt output
+🔥 COMMAND EXPLANATION
+Part	Meaning
+hadoop jar	run Hadoop job
+logprocessor.jar	jar file
+LogProcessor	main class
+log.txt	input
+output	output folder
+⚠️ VERY IMPORTANT
+
+If output folder already exists:
+Hadoop gives error.
+
+Delete it first:
+
+rm -r output
+
+Then run again.
+
+✅ STEP 6 — View Output
+
+Run:
+
+cat output/part-r-00000
+✅ EXPECTED OUTPUT
+ERROR 2
+INFO 3
+WARN 2
+🔥 CODE EXPLANATION
+🔹 MAPPER CLASS
+public static class LogMapper
+
+Creates Mapper.
+
+extends Mapper<Object, Text, Text, IntWritable>
+GENERICS MEANING
+Type	Meaning
+Object	input key
+Text	input value
+Text	output key
+IntWritable	output value
+🔥 VERY IMPORTANT VIVA
+Q. Input key in mapper?
+
+Byte offset of line.
+
+Q. Input value?
+
+One line of log file.
+
+🔥 MAP FUNCTION
+public void map(Object key, Text value, Context context)
+
+Processes each line.
+
+🔥 STRING LINE
+String line = value.toString();
+
+Converts Hadoop Text into Java String.
+
+🔥 IF CONDITIONS
+if (line.contains("ERROR"))
+
+Checks log type.
+
+🔥 OUTPUT
+context.write(logType, one);
+
+Outputs:
+
+(ERROR,1)
+🔥 REDUCER CLASS
+public static class LogReducer
+
+Reducer aggregates counts.
+
+🔥 LOOP
+for (IntWritable val : values)
+
+Loops through all counts.
+
+🔥 SUM
+sum += val.get();
+
+Adds counts.
+
+🔥 FINAL OUTPUT
+context.write(key, result);
+
+Outputs:
+
+INFO 3
+🔥 COMBINER
+job.setCombinerClass(LogReducer.class);
+VERY IMPORTANT VIVA
+What is combiner?
+
+Mini reducer before actual reducer.
+
+Reduces network traffic.
+
+🔥 MAIN METHOD
+Configuration conf = new Configuration();
+
+Creates Hadoop configuration.
+
+Job job = Job.getInstance(conf, "Log File Processing");
+
+Creates Hadoop job.
+
+job.setMapperClass(LogMapper.class);
+
+Sets mapper.
+
+job.setReducerClass(LogReducer.class);
+
+Sets reducer.
+
+🔥 VERY IMPORTANT VIVA QUESTIONS
+📘 THEORY
+Q. What is Hadoop?
+
+Framework for distributed big data processing.
+
+Q. What is distributed application?
+
+Application running across multiple machines/nodes.
+
+Q. What is MapReduce?
+
+Programming model for parallel processing.
+
+Q. What is Mapper?
+
+Processes input and generates key-value pairs.
+
+Q. What is Reducer?
+
+Aggregates values for same key.
+
+Q. Why use MapReduce for logs?
+
+Large logs can be processed efficiently in parallel.
+
+Q. What is HDFS?
+
+Hadoop Distributed File System.
+
+Q. What is local standalone mode?
+
+Runs Hadoop on single machine without cluster.
+
+Q. Why IntWritable instead of int?
+
+Hadoop uses Writable types for serialization.
+
+🔥 Writable Types
+Java Type	Hadoop Type
+int	IntWritable
+String	Text
+boolean	BooleanWritable
+🔥 MOST IMPORTANT PRACTICAL ERRORS
+❌ Error:
+Output directory already exists
+Fix:
+rm -r output
+❌ Error:
+command not found: hadoop
+Reason:
+
+Hadoop not installed/configured.
+
+❌ Error:
+ClassNotFoundException
+Reason:
+
+Wrong jar creation or class name.
+
+❌ Error:
+javac not found
+Reason:
+
+Java not installed.
+
+🔥 EXTREMELY IMPORTANT CODE MANIPULATION QUESTIONS
+
+External may ask these.
+
+✅ MOST ASKED
+1. Add another log type
+else if(line.contains("DEBUG"))
+2. Remove combiner
+
+Delete:
+
+job.setCombinerClass(LogReducer.class);
+3. Change input file
+log2.txt
+4. Change output folder
+output2
+5. Replace contains()
+
+Use:
+
+startsWith("ERROR")
+6. Process only ERROR logs
+
+Remove INFO and WARN conditions.
+
+7. Add custom count
+new IntWritable(5)
+🔥 ONE-LINE RAPID REVISION
+Question	Answer
+Hadoop?	big data framework
+Mapper?	generates key-value pairs
+Reducer?	aggregates counts
+Combiner?	mini reducer
+HDFS?	distributed storage
+Input value?	log line
+Output?	log type count
+🔥 FINAL PRACTICAL FLOW
+Step	Command
+Create Java file	nano LogProcessor.java
+Create input	nano log.txt
+Compile	javac ...
+Create jar	jar -cvf ...
+Run Hadoop job	hadoop jar ...
+View output	cat output/part-r-00000

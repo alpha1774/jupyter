@@ -1,0 +1,467 @@
+📘 FULL FLOW OF YOUR PRACTICAL 1 
+Q. Data Wrangling, I Perform the following operations using Python on any open source dataset (e.g., data.csv)
+
+Import all the required Python Libraries.
+Locate an open source data from the web (e.g., https://www.kaggle.com). Provide a clear
+description of the data and its source (i.e., URL of the web site).
+Load the Dataset into pandas dataframe.
+Data Preprocessing: check for missing values in the data using pandas isnull(), describe() function to get some initial statistics. Provide variable descriptions. Types of variables etc. Check the dimensions of the data frame.
+Data Formatting and Data Normalization: Summarize the types of variables by checking the data types (i.e., character, numeric, integer, factor, and logical) of the variables in the data set. If variables are not in the correct data type, apply proper type conversions.
+Turn categorical variables into quantitative variables in Python.
+🔹 AIM OF PRACTICAL
+
+“Cleaning and preprocessing raw Titanic dataset using pandas.”
+
+Main tasks:
+
+Import libraries
+Load dataset
+Check missing values
+Handle null values
+Check data types
+Normalize data
+Convert categorical data to numerical
+🔥 CELL BY CELL EXPLANATION (VERY IMPORTANT FOR VIVA)
+🔹 CELL 1
+import pandas as pd
+import numpy as np
+✅ Why did we do this?
+
+We imported libraries required for data handling.
+
+✅ Why pandas?
+
+pandas is used for:
+
+reading csv files
+handling tables/dataframes
+cleaning data
+preprocessing
+✅ Why numpy?
+
+numpy is used for:
+
+numerical operations
+arrays
+mathematical calculations
+🔹 POSSIBLE VIVA
+Q. Why do we use alias pd and np?
+
+Because writing full names repeatedly is lengthy.
+
+Example:
+
+pd.read_csv()
+
+instead of
+
+pandas.read_csv()
+🔹 CELL 2
+df = pd.read_csv("titanic.csv")
+
+df.head()
+✅ Why used?
+
+To load CSV dataset into dataframe.
+
+✅ What is CSV?
+
+CSV = Comma Separated Values
+
+Stores tabular data.
+
+✅ What is DataFrame?
+
+2D table-like structure with rows and columns.
+
+✅ Why head()?
+
+Shows first 5 rows.
+
+Used for quick inspection.
+
+🔥 POSSIBLE MANIPULATION QUESTIONS
+External may say:
+➜ Show last 5 rows
+df.tail()
+➜ Show first 10 rows
+df.head(10)
+➜ Load another file
+df = pd.read_csv("abc.csv")
+🔹 CELL 3
+print("Shape:", df.shape)
+
+df.info()
+✅ Why shape?
+
+Returns:
+
+(rows, columns)
+
+Example:
+
+(891, 12)
+
+means:
+
+891 rows
+12 columns
+✅ Why info()?
+
+Gives:
+
+column names
+data types
+non-null counts
+memory usage
+🔥 POSSIBLE VIVA
+Q. Difference between shape and info()?
+shape	info()
+only dimensions	detailed information
+Q. What are non-null values?
+
+Values that are NOT missing.
+
+🔹 CELL 4
+print(df.isnull().sum())
+✅ Why used?
+
+To check missing/null values column-wise.
+
+✅ What is null value?
+
+Missing/empty data.
+
+Example:
+
+blank age
+missing cabin number
+🔥 VERY IMPORTANT VIVA
+Q. Why missing values are dangerous?
+
+Because they:
+
+reduce accuracy
+create errors
+affect ML models
+Q. Difference between NULL and 0?
+NULL	0
+missing value	actual numeric value
+🔹 CELL 5
+df.describe(include='all')
+✅ Why used?
+
+To get statistical summary.
+
+✅ What describe() gives?
+
+For numeric columns:
+
+mean
+std
+min
+max
+
+For categorical:
+
+unique values
+top value
+frequency
+🔥 POSSIBLE MANIPULATION
+External may ask:
+➜ Describe only numeric columns
+df.describe()
+➜ Describe only object columns
+df.describe(include='object')
+🔹 CELL 6
+print(df.dtypes)
+✅ Why used?
+
+To check datatype of each column.
+
+✅ Common data types
+Type	Meaning
+int	integer
+float	decimal
+object	string/text
+bool	true/false
+🔥 VIVA
+Q. Why datatype matters?
+
+Wrong datatype can:
+
+cause errors
+affect calculations
+affect ML model
+🔹 CELL 7
+df['Age'] = df['Age'].fillna(df['Age'].mean())
+
+df['Embarked'] = df['Embarked'].fillna(df['Embarked'].mode()[0])
+
+df['Cabin'] = df['Cabin'].fillna('Unknown')
+✅ MOST IMPORTANT CELL
+
+This is data cleaning.
+
+✅ Why mean for Age?
+
+Age is numerical.
+
+Mean is best for continuous data.
+
+✅ Why mode for Embarked?
+
+Embarked is categorical.
+
+Mode = most frequent value.
+
+✅ Why "Unknown" for Cabin?
+
+Cabin is text/object type.
+
+Cannot use mean.
+
+🔥 VERY IMPORTANT VIVA
+Q. Why not remove rows with missing values?
+
+Because too much data may be lost.
+
+Q. Difference between mean median mode?
+Mean	Median	Mode
+average	middle value	most frequent
+🔥 POSSIBLE CODE MANIPULATION
+External may say:
+➜ Use median instead of mean
+df['Age'] = df['Age'].fillna(df['Age'].median())
+➜ Drop rows with null values
+df.dropna()
+➜ Drop columns with null values
+df.dropna(axis=1)
+🔹 CELL 8
+print(df.isnull().sum())
+✅ Why repeated?
+
+To verify missing values are removed.
+
+Verification step.
+
+🔹 CELL 9
+df['Age'] = df['Age'].astype(float)
+
+df['Survived'] = df['Survived'].astype(int)
+✅ Why type conversion?
+
+Ensures correct datatype.
+
+🔥 POSSIBLE VIVA
+Q. What is astype()?
+
+Used to convert datatype.
+
+Q. Why convert Survived to int?
+
+Because it contains binary values:
+
+0
+1
+🔥 POSSIBLE MANIPULATION
+➜ Convert Fare to int
+df['Fare'] = df['Fare'].astype(int)
+🔹 CELL 10
+df['Age_norm'] = (
+    (df['Age'] - df['Age'].min()) /
+    (df['Age'].max() - df['Age'].min())
+)
+✅ MOST IMPORTANT THEORY
+
+This is:
+
+Min-Max Normalization
+
+Range becomes:
+
+0 to 1
+✅ Why normalization?
+
+Features should be on same scale.
+
+Improves ML performance.
+
+🔥 VERY IMPORTANT VIVA
+Q. Formula of normalization?
+
+x
+norm
+	​
+
+=
+x
+max
+	​
+
+−x
+min
+	​
+
+x−x
+min
+	​
+
+	​
+
+
+Q. Difference between normalization and standardization?
+Normalization	Standardization
+range 0–1	mean=0 std=1
+🔥 POSSIBLE MANIPULATION
+➜ Normalize Fare instead of Age
+df['Fare_norm'] = (
+    (df['Fare'] - df['Fare'].min()) /
+    (df['Fare'].max() - df['Fare'].min())
+)
+🔹 CELL 11
+df['Sex'] = df['Sex'].map({
+    'male': 0,
+    'female': 1
+})
+
+df = pd.get_dummies(df, columns=['Embarked'])
+✅ MOST ASKED VIVA TOPIC
+Label Encoding
+male = 0
+female = 1
+
+Converts categories into numbers.
+
+✅ One Hot Encoding
+
+Creates separate columns:
+
+Embarked_C
+Embarked_Q
+Embarked_S
+🔥 IMPORTANT THEORY
+Why categorical → numerical?
+
+Machine learning models understand only numbers.
+
+🔥 VERY IMPORTANT MANIPULATION
+External may say:
+➜ Encode another column
+
+Example:
+
+df = pd.get_dummies(df, columns=['Pclass'])
+➜ Reverse mapping
+df['Sex'] = df['Sex'].map({
+    0: 'male',
+    1: 'female'
+})
+🔥 COMMON ERROR THEY ASK
+❌ KeyError: Embarked
+Why happens?
+
+Because after:
+
+pd.get_dummies()
+
+Original column is removed.
+
+🔥 CELL 12
+print("Final Shape:", df.shape)
+
+df.head()
+✅ Why final output?
+
+To verify:
+
+preprocessing completed
+new columns created
+dimensions changed
+🔥 MOST IMPORTANT THEORY QUESTIONS
+📘 CONCEPTUAL QUESTIONS
+Q. What is Data Wrangling?
+
+Cleaning and transforming raw data into usable format.
+
+Q. What is preprocessing?
+
+Preparing data before analysis/model training.
+
+Q. Why preprocessing important?
+
+Raw data contains:
+
+missing values
+noise
+inconsistent formats
+Q. What is feature engineering?
+
+Creating new useful features from existing data.
+
+Example:
+
+Age_norm
+Q. What is data cleaning?
+
+Handling:
+
+null values
+duplicates
+wrong datatypes
+🔥 VERY IMPORTANT CODE MANIPULATION QUESTIONS
+
+These are MOST LIKELY.
+
+✅ POSSIBLE MODIFICATIONS
+1. Show column names
+print(df.columns)
+2. Show only Age column
+print(df['Age'])
+3. Show multiple columns
+print(df[['Age', 'Sex']])
+4. Find mean Age
+print(df['Age'].mean())
+5. Find max Fare
+print(df['Fare'].max())
+6. Count males/females
+print(df['Sex'].value_counts())
+7. Check duplicate rows
+print(df.duplicated().sum())
+8. Remove duplicates
+df.drop_duplicates()
+9. Rename column
+df.rename(columns={'Sex':'Gender'})
+10. Save cleaned dataset
+df.to_csv("cleaned.csv")
+🔥 EXTREMELY IMPORTANT PRACTICAL QUESTIONS
+Q. Why did you use Titanic dataset?
+
+Because it contains:
+
+numerical data
+categorical data
+missing values
+
+Good for preprocessing demonstration.
+
+Q. What is target variable?
+Survived
+Q. Which columns had missing values?
+
+Usually:
+
+Age
+Cabin
+Embarked
+Q. Why one-hot encoding better than label encoding sometimes?
+
+Because label encoding may create false order relationships.
+
+Q. Why run cells in order?
+
+Because later cells depend on previous operations.
+
+Q. Why not normalize before filling null values?
+
+Because normalization cannot work properly on missing data.

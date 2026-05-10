@@ -1,0 +1,479 @@
+PR2 Data Wrangling II Create an “Academic performance” dataset of students and perform the following operations using Python.
+
+Scan all variables for missing values and inconsistencies. If there are missing values and/or inconsistencies, use any of the suitable techniques to deal with them.
+Scan all numeric variables for outliers. If there are outliers, use any of the suitable techniques to deal with them.
+Apply data transformations on at least one of the variables. The purpose of this transformation should be one of the following reasons: to change the scale for better understanding of the variable, to convert a non-linear relation into a linear one, or to decrease the skewness and convert the distribution into a normal distribution.
+
+“Clean and preprocess student performance dataset for analysis.”
+
+Tasks:
+
+detect missing values
+remove duplicates
+detect outliers
+apply transformations
+visualize data
+🔹 CELL 1
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+✅ Why did we import these?
+Library	Purpose
+pandas	data handling
+numpy	numerical operations
+matplotlib	plotting graphs
+seaborn	advanced visualization
+🔥 VERY IMPORTANT VIVA
+Q. Difference between matplotlib and seaborn?
+matplotlib	seaborn
+basic plotting	advanced/statistical plots
+more coding	easier attractive graphs
+🔥 POSSIBLE MANIPULATION
+External may say:
+➜ Import only pandas
+import pandas as pd
+➜ Why alias used?
+pd
+np
+plt
+sns
+
+Short names for convenience.
+
+🔹 CELL 2
+df = pd.read_csv('StudentsPerformance.csv')
+
+df.head()
+✅ Why used?
+
+Loads CSV dataset into dataframe.
+
+✅ Why head()?
+
+Displays first 5 rows for preview.
+
+🔥 VIVA
+Q. What is dataframe?
+
+2D table-like structure with rows and columns.
+
+Q. What is CSV?
+
+Comma Separated Values file.
+
+🔥 MANIPULATION
+➜ Show first 10 rows
+df.head(10)
+➜ Show last rows
+df.tail()
+🔹 CELL 3
+df.info()
+
+df.isnull().sum()
+✅ Why info()?
+
+Shows:
+
+column names
+datatypes
+non-null counts
+✅ Why isnull().sum()?
+
+Checks missing values column-wise.
+
+🔥 IMPORTANT THEORY
+What are missing values?
+
+Data not present/empty.
+
+Examples:
+
+absent marks
+blank gender
+🔥 POSSIBLE VIVA
+Q. Why missing values dangerous?
+
+Because they:
+
+reduce accuracy
+create bias
+affect ML models
+🔥 MANIPULATION
+➜ Check only one column nulls
+df['math score'].isnull().sum()
+➜ Total null values
+df.isnull().sum().sum()
+🔹 CELL 4
+num_cols = df.select_dtypes(include=np.number).columns
+✅ MOST IMPORTANT
+
+Automatically selects numeric columns.
+
+Examples:
+
+math score
+reading score
+writing score
+🔥 VIVA
+Q. Why select_dtypes()?
+
+Automatically separates:
+
+numeric columns
+categorical columns
+
+Useful for large datasets.
+
+for col in num_cols:
+    df[col] = df[col].fillna(df[col].mean())
+✅ Why mean?
+
+Numerical data is best handled using mean.
+
+🔥 THEORY
+Mean formula
+
+x
+ˉ
+=
+n
+∑x
+	​
+
+
+🔥 POSSIBLE MANIPULATION
+➜ Use median instead
+df[col] = df[col].fillna(df[col].median())
+cat_cols = df.select_dtypes(include='object').columns
+✅ Why object?
+
+Object datatype represents strings/text.
+
+Examples:
+
+gender
+race/ethnicity
+for col in cat_cols:
+    df[col] = df[col].fillna(df[col].mode()[0])
+✅ Why mode for categorical?
+
+Mode = most frequent value.
+
+Best for category replacement.
+
+🔥 VIVA
+Difference between mean median mode?
+Mean	Median	Mode
+average	middle	most frequent
+df.drop_duplicates(inplace=True)
+✅ Why remove duplicates?
+
+Duplicates:
+
+bias analysis
+increase redundancy
+🔥 VERY IMPORTANT VIVA
+Q. What does inplace=True do?
+
+Modifies original dataframe directly.
+
+🔥 MANIPULATION
+➜ Count duplicates
+df.duplicated().sum()
+➜ Remove duplicates without inplace
+df = df.drop_duplicates()
+🔹 CELL 5
+df[num_cols].hist(figsize=(10,5))
+
+plt.suptitle("Before Cleaning")
+
+plt.show()
+✅ Why histogram?
+
+To visualize distribution of numeric variables.
+
+🔥 THEORY
+What histogram shows?
+frequency distribution
+spread of data
+skewness
+🔥 VIVA
+Q. Why figsize used?
+
+Controls graph size.
+
+Q. Why show()?
+
+Displays graph.
+
+🔹 CELL 6
+sns.boxplot(data=df[num_cols])
+✅ MOST IMPORTANT
+
+Used for outlier detection.
+
+🔥 THEORY
+What boxplot shows?
+median
+quartiles
+outliers
+🔥 VERY IMPORTANT
+What are outliers?
+
+Extreme abnormal values.
+
+Example:
+
+score = 1000
+🔥 POSSIBLE VIVA
+Q. Why boxplot preferred for outliers?
+
+Because outliers appear visually outside whiskers.
+
+🔹 CELL 7
+Q1 = df[col].quantile(0.25)
+
+Q3 = df[col].quantile(0.75)
+
+IQR = Q3 - Q1
+✅ MOST IMPORTANT THEORY
+IQR METHOD
+
+IQR = Interquartile Range
+
+🔥 FORMULA
+
+IQR=Q
+3
+	​
+
+−Q
+1
+	​
+
+
+🔥 OUTLIER BOUNDS
+
+Lower Bound=Q
+1
+	​
+
+−1.5×IQR
+
+Upper Bound=Q
+3
+	​
+
++1.5×IQR
+
+🔥 VERY IMPORTANT VIVA
+Q. What is Q1?
+
+25th percentile.
+
+Q. What is Q3?
+
+75th percentile.
+
+🔥 MANIPULATION
+➜ Print only IQR
+print(IQR)
+🔹 CELL 8
+df = df[(df[col] >= lower) & (df[col] <= upper)]
+✅ Why used?
+
+Removes outliers outside valid range.
+
+🔥 VERY IMPORTANT THEORY
+What does & mean?
+
+Logical AND operator.
+
+🔥 POSSIBLE MANIPULATION
+➜ Keep only higher bound
+df = df[df[col] <= upper]
+➜ Keep only lower bound
+df = df[df[col] >= lower]
+🔹 CELL 9
+print("Dataset shape after removing outliers:", df.shape)
+✅ Why used?
+
+To compare dataset size before and after cleaning.
+
+🔥 VIVA
+Q. Why dataset size changes?
+
+Because outlier rows are removed.
+
+🔹 CELL 10
+df[num_cols].hist(figsize=(10,5))
+✅ Why repeated?
+
+To compare distribution after cleaning.
+
+🔹 CELL 11
+sns.boxplot(data=df[num_cols])
+✅ Why repeated?
+
+To confirm outliers removed successfully.
+
+🔥 VIVA
+Q. How do you verify outlier removal?
+
+Using boxplot again.
+
+🔹 CELL 12
+df['math_log'] = np.log1p(df['math score'])
+✅ MOST IMPORTANT THEORY CELL
+LOG TRANSFORMATION
+✅ Why log transformation?
+
+To:
+
+reduce skewness
+normalize distribution
+compress large values
+🔥 VERY IMPORTANT VIVA
+Q. Why log1p instead of log?
+
+Because:
+
+log(0)
+
+is undefined.
+
+But:
+
+log1p(x)
+
+means:
+
+log(1+x)
+
+safe for zero values.
+
+🔥 THEORY
+What is skewness?
+
+Asymmetry in data distribution.
+
+🔥 MANIPULATION
+➜ Apply transformation on reading score
+df['reading_log'] = np.log1p(df['reading score'])
+🔹 CELL 13
+plt.hist(df['math_log'])
+✅ Why used?
+
+To check transformed distribution.
+
+🔥 VIVA
+Q. Why compare distributions?
+
+To verify improvement after transformation.
+
+🔹 CELL 14
+plt.subplot(1,2,1)
+✅ MOST ASKED
+What is subplot?
+
+Multiple graphs in one figure.
+
+🔥 THEORY
+subplot(rows, columns, position)
+
+Example:
+
+subplot(1,2,1)
+
+means:
+
+1 row
+2 columns
+first graph
+🔥 POSSIBLE MANIPULATION
+➜ Add third graph
+plt.subplot(1,3,3)
+🔹 CELL 15
+df.head()
+✅ Why final output?
+
+To display final cleaned dataset.
+
+🔥 VERY IMPORTANT CONCEPTUAL QUESTIONS
+📘 THEORY VIVA
+Q. What is Data Wrangling?
+
+Cleaning and transforming raw data into usable format.
+
+Q. What is preprocessing?
+
+Preparing data before analysis/model training.
+
+Q. What is feature scaling?
+
+Adjusting features to common scale.
+
+Q. Difference between normalization and transformation?
+Normalization	Transformation
+scale data	change distribution
+Q. What is feature engineering?
+
+Creating new useful features.
+
+Example:
+
+math_log
+Q. Why preprocessing important?
+
+Real-world data is:
+
+noisy
+inconsistent
+incomplete
+🔥 EXTREMELY IMPORTANT CODE MANIPULATION QUESTIONS
+
+These are highly likely.
+
+✅ MOST ASKED
+1. Show column names
+print(df.columns)
+2. Show datatypes
+print(df.dtypes)
+3. Find mean
+print(df['math score'].mean())
+4. Find max value
+print(df['math score'].max())
+5. Find minimum
+print(df['math score'].min())
+6. Show only numeric columns
+df.select_dtypes(include=np.number)
+7. Show categorical columns
+df.select_dtypes(include='object')
+8. Create boxplot for one column
+sns.boxplot(df['math score'])
+9. Create histogram for one column
+plt.hist(df['math score'])
+plt.show()
+10. Save cleaned dataset
+df.to_csv("cleaned_students.csv")
+🔥 EXTERNAL MAY ASK “WHY DID YOU DO THIS?”
+Operation	Reason
+fillna()	handle missing values
+drop_duplicates()	remove repeated rows
+boxplot()	detect outliers
+IQR	mathematically detect outliers
+log1p()	reduce skewness
+hist()	visualize distribution
+🔥 LAST MINUTE REVISION
+Function	Purpose
+read_csv()	load dataset
+head()	first rows
+info()	structure
+isnull()	missing values
+fillna()	fill nulls
+drop_duplicates()	remove duplicates
+hist()	histogram
+boxplot()	outlier detection
+quantile()	quartiles
+log1p()	log transform

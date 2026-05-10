@@ -1,0 +1,408 @@
+PR3 Descriptive Statistics - Measures of Central Tendency and variability Perform the following operations on any open source dataset (e.g., data.csv)
+
+Provide summary statistics (mean, median, minimum, maximum, standard deviation) for a dataset (age, income etc.) with numeric variables grouped by one of the qualitative (categorical) variable. For example, if your categorical variable is age groups and quantitative variable is income, then provide summary statistics of income grouped by the age groups. Create a list that contains a numeric value for each response to the categorical variable.
+Write a Python program to display some basic statistical details like percentile, mean, standard deviation etc. of the species of ‘Iris-setosa’, ‘Iris-versicolor’ and ‘Iris-versicolor’ of iris.csv dataset.
+
+To analyze Iris dataset statistically using:
+
+measures of central tendency
+measures of variability
+grouped statistics
+🔹 CELL 1
+import pandas as pd
+import numpy as np
+✅ Why imported?
+Library	Purpose
+pandas	dataset handling
+numpy	numerical/statistical operations
+🔥 VIVA
+Q. Why use pandas?
+
+For:
+
+dataframe handling
+grouping
+statistics
+preprocessing
+Q. Why numpy?
+
+For:
+
+numerical calculations
+arrays
+mathematical functions
+🔹 CELL 2
+df = pd.read_csv("iris.csv")
+
+df.head()
+✅ Why used?
+
+Loads iris dataset into dataframe.
+
+✅ What is Iris dataset?
+
+Famous ML dataset containing flower measurements.
+
+🔥 VERY IMPORTANT VIVA
+Q. What species are present?
+setosa
+versicolor
+virginica
+Q. What features are present?
+sepal length
+sepal width
+petal length
+petal width
+🔥 MANIPULATION
+➜ Show first 10 rows
+df.head(10)
+➜ Show last rows
+df.tail()
+🔹 CELL 3
+df.info()
+
+df.describe()
+✅ Why info()?
+
+Shows:
+
+rows
+columns
+datatype
+non-null count
+✅ Why describe()?
+
+Provides statistical summary.
+
+🔥 VERY IMPORTANT THEORY
+Difference between info() and describe()
+info()	describe()
+structure	statistics
+datatype	mean/std
+null count	min/max
+🔥 POSSIBLE VIVA
+Q. What does describe() return?
+count
+mean
+std
+min
+max
+percentiles
+🔹 CELL 4
+print(df.columns)
+✅ Why used?
+
+To verify exact column names.
+
+Avoids spelling errors.
+
+🔥 VERY IMPORTANT
+External may intentionally change column names.
+
+Example:
+
+species
+
+vs
+
+Species
+
+Case-sensitive issue.
+
+🔥 MANIPULATION
+➜ Print only first column
+print(df.columns[0])
+🔷 PART 1 — GROUPED STATISTICS
+🔹 CELL 5
+group_stats = df.groupby('species')[[
+    'sepal_length',
+    'sepal_width',
+    'petal_length',
+    'petal_width'
+]].agg(['mean', 'median', 'min', 'max', 'std'])
+✅ MOST IMPORTANT CELL
+GROUPBY + AGGREGATION
+✅ Why groupby()?
+
+Groups data category-wise.
+
+Here:
+
+species
+
+is categorical variable.
+
+✅ Why agg()?
+
+Performs multiple statistical operations together.
+
+🔥 VERY IMPORTANT THEORY
+What are measures of central tendency?
+
+Values representing center of data:
+
+mean
+median
+mode
+What are measures of variability?
+
+Shows spread:
+
+variance
+standard deviation
+range
+🔥 MOST ASKED VIVA
+Q. What is categorical variable?
+
+Text/category data.
+
+Example:
+
+species
+Q. What is numeric variable?
+
+Numerical values.
+
+Example:
+
+sepal_length
+🔥 MANIPULATION
+➜ Find only mean
+df.groupby('species').mean()
+➜ Find only max
+df.groupby('species').max()
+➜ Group by another column
+df.groupby('species')['petal_length'].mean()
+🔹 CELL 6
+group_list = df.groupby('species')['sepal_length'].apply(list)
+✅ Why used?
+
+Creates list of numeric values for each category.
+
+🔥 THEORY
+
+Example:
+
+setosa → [5.1, 4.9, 4.7...]
+🔥 POSSIBLE VIVA
+Q. Why apply(list)?
+
+Converts grouped values into Python lists.
+
+🔷 PART 2 — SPECIES-WISE ANALYSIS
+🔹 CELL 7
+setosa = df[df['species'] == 'setosa']
+✅ Why filtering?
+
+Separates species individually.
+
+🔥 THEORY
+
+This is boolean indexing/filtering.
+
+🔥 MANIPULATION
+➜ Filter versicolor
+df[df['species'] == 'versicolor']
+➜ Multiple conditions
+df[(df['species']=='setosa') & (df['petal_length'] > 1.5)]
+🔹 CELL 8
+setosa.describe()
+✅ Why used?
+
+Generates separate statistics for each species.
+
+🔥 VERY IMPORTANT VIVA
+Q. Why analyze species separately?
+
+To compare differences among flower species.
+
+🔹 CELL 9
+num_cols = df.select_dtypes(include='number').columns
+✅ Why used?
+
+Selects only numeric columns.
+
+🔥 VERY IMPORTANT
+Why needed before quantile()?
+
+Because quantile works only on numeric data.
+
+quantile([0.25, 0.5, 0.75])
+✅ What are these?
+Value	Meaning
+0.25	Q1
+0.50	median
+0.75	Q3
+🔥 THEORY
+Quartiles
+
+Q
+1
+	​
+
+=25%, Q
+2
+	​
+
+=50%, Q
+3
+	​
+
+=75%
+
+🔥 VERY IMPORTANT VIVA
+Q. What is percentile?
+
+Value below which certain percentage of data lies.
+
+Q. What is 50th percentile?
+
+Median.
+
+🔥 MANIPULATION
+➜ Find only median
+df.median(numeric_only=True)
+➜ Find 90th percentile
+df[num_cols].quantile(0.90)
+🔹 CELL 10
+setosa[num_cols].std()
+✅ MOST IMPORTANT THEORY
+STANDARD DEVIATION
+
+Measures spread from mean.
+
+🔥 FORMULA
+
+σ=
+N
+∑(x−μ)
+2
+	​
+
+	​
+
+
+🔥 VERY IMPORTANT VIVA
+Q. What does high std mean?
+
+Data widely spread.
+
+Q. What does low std mean?
+
+Data closely clustered.
+
+Q. Difference between variance and std?
+Variance	Standard deviation
+squared spread	square root of variance
+🔥 MANIPULATION
+➜ Find variance
+df[num_cols].var()
+➜ Find range
+df[num_cols].max() - df[num_cols].min()
+🔹 CELL 11
+df.head()
+✅ Why final output?
+
+Displays final dataset after analysis.
+
+🔥 MOST IMPORTANT CONCEPTUAL QUESTIONS
+📘 THEORY VIVA
+Q. What is descriptive statistics?
+
+Summarizing and understanding dataset using statistics.
+
+Q. Why descriptive statistics important?
+
+Helps understand:
+
+distribution
+spread
+center
+before ML/modeling.
+Q. What is mean?
+
+Average of values.
+
+🔥 FORMULA
+
+x
+ˉ
+=
+n
+∑x
+	​
+
+
+Q. What is median?
+
+Middle value after sorting.
+
+Q. What is mode?
+
+Most frequent value.
+
+Q. Which measure affected by outliers?
+
+Mean.
+
+Median is less affected.
+
+Q. What is skewness?
+
+Asymmetry in distribution.
+
+Q. What is distribution?
+
+Arrangement/spread of values.
+
+🔥 VERY IMPORTANT ERROR QUESTIONS
+Q. Why quantile() gave error?
+
+Because string columns were included.
+
+Q. How fixed?
+
+Using:
+
+select_dtypes(include='number')
+Q. Why KeyError occurs?
+
+Wrong column name.
+
+🔥 EXTREMELY IMPORTANT CODE MANIPULATION QUESTIONS
+
+These are highly likely.
+
+✅ MOST ASKED
+1. Print column names
+print(df.columns)
+2. Find mean
+df.mean(numeric_only=True)
+3. Find median
+df.median(numeric_only=True)
+4. Find standard deviation
+df.std(numeric_only=True)
+5. Find variance
+df.var(numeric_only=True)
+6. Find minimum
+df.min(numeric_only=True)
+7. Find maximum
+df.max(numeric_only=True)
+8. Find percentile
+df.quantile(0.25, numeric_only=True)
+9. Group by species
+df.groupby('species').mean()
+10. Count species
+df['species'].value_counts()
+🔥 LAST MINUTE REVISION TABLE
+Function	Purpose
+read_csv()	load dataset
+head()	first rows
+info()	structure
+describe()	statistics
+groupby()	grouping
+agg()	multiple operations
+quantile()	percentile
+std()	standard deviation
+var()	variance
+apply(list)	convert group to list
